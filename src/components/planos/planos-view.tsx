@@ -86,7 +86,7 @@ const FAQS = [
 ];
 
 export function PlanosView() {
-  const [ciclo, setCiclo] = useState<"mensal" | "anual">("anual");
+  const [ciclo, setCiclo] = useState<"mensal" | "semestral" | "anual">("anual");
   const [feedbackPlano, setFeedbackPlano] = useState<string | null>(null);
 
   return (
@@ -147,7 +147,7 @@ export function PlanosView() {
                   <span>
                     Acesso completo por{" "}
                     <strong className="font-bold text-slate-900">
-                      menos de R$ 0,33/dia
+                      menos de R$ 0,50/dia
                     </strong>{" "}
                     no anual à vista • Sem fidelidade no mensal
                   </span>
@@ -226,6 +226,17 @@ export function PlanosView() {
             </button>
             <button
               type="button"
+              onClick={() => setCiclo("semestral")}
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                ciclo === "semestral"
+                  ? "bg-blue-900 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Plano Semestral
+            </button>
+            <button
+              type="button"
               onClick={() => setCiclo("anual")}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 ciclo === "anual"
@@ -241,7 +252,7 @@ export function PlanosView() {
                     : "bg-emerald-100 text-emerald-800"
                 }`}
               >
-                -50% OFF
+                -25% OFF
               </span>
             </button>
           </div>
@@ -334,17 +345,35 @@ export function PlanosView() {
                 {ciclo === "anual" ? (
                   <>
                     <div className="mt-2.5 flex items-baseline gap-1.5">
-                      <span className="text-xs font-semibold text-blue-200">12x</span>
                       <span className="text-4xl font-black tracking-tight text-white">
-                        R$ 11,90
+                        R$ 179
                       </span>
-                      <span className="text-xs font-medium text-blue-200">/mês</span>
+                      <span className="text-xs font-medium text-blue-200">
+                        à vista no Pix
+                      </span>
                     </div>
                     <p className="mt-1.5 text-xs font-semibold text-emerald-300">
-                      Ou R$ 119,90 à vista no Pix (R$ 9,99/mês)
+                      Equivale a R$ 14,92/mês por 12 meses de PRO
                     </p>
                     <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-200">
-                      Menos de R$ 0,33 por dia de treino
+                      Menos de R$ 0,50 por dia de treino
+                    </div>
+                  </>
+                ) : ciclo === "semestral" ? (
+                  <>
+                    <div className="mt-2.5 flex items-baseline gap-1.5">
+                      <span className="text-4xl font-black tracking-tight text-white">
+                        R$ 99
+                      </span>
+                      <span className="text-xs font-medium text-blue-200">
+                        à vista no Pix
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-semibold text-emerald-300">
+                      Equivale a R$ 16,50/mês por 6 meses de PRO
+                    </p>
+                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-200">
+                      Sem cartão e sem renovação automática
                     </div>
                   </>
                 ) : (
@@ -356,7 +385,8 @@ export function PlanosView() {
                       <span className="text-xs font-medium text-blue-200">/mês</span>
                     </div>
                     <p className="mt-1.5 text-xs text-blue-200">
-                      Cancele em 1 clique quando quiser, sem fidelidade.
+                      No cartão recorrente. Cancele em 1 clique quando quiser, sem
+                      fidelidade.
                     </p>
                   </>
                 )}
@@ -403,16 +433,24 @@ export function PlanosView() {
                 onClick={() =>
                   setFeedbackPlano(
                     ciclo === "anual"
-                      ? "Protótipo: checkout do Plano PRO Anual (R$ 119,90 à vista no Pix ou 12x de R$ 11,90) pronto para conectar ao gateway."
-                      : "Protótipo: checkout do Plano PRO Mensal (R$ 19,90/mês) pronto para conectar ao gateway."
+                      ? "Protótipo: checkout do Plano PRO Anual (R$ 179 à vista no Pix) pronto para conectar ao gateway."
+                      : ciclo === "semestral"
+                        ? "Protótipo: checkout do Plano PRO Semestral (R$ 99 à vista no Pix) pronto para conectar ao gateway."
+                        : "Protótipo: checkout do Plano PRO Mensal (R$ 19,90/mês no cartão recorrente) pronto para conectar ao gateway."
                   )
                 }
                 className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-400"
               >
-                <CreditCard className="h-4 w-4" />
+                {ciclo === "mensal" ? (
+                  <CreditCard className="h-4 w-4" />
+                ) : (
+                  <QrCode className="h-4 w-4" />
+                )}
                 {ciclo === "anual"
-                  ? "Assinar PRO Anual (R$ 119,90 Pix)"
-                  : "Assinar PRO Mensal (R$ 19,90)"}
+                  ? "Assinar PRO Anual (R$ 179 Pix)"
+                  : ciclo === "semestral"
+                    ? "Assinar PRO Semestral (R$ 99 Pix)"
+                    : "Assinar PRO Mensal (R$ 19,90)"}
               </button>
               <p className="text-center text-[11px] text-blue-200/80">
                 Liberação imediata após confirmação do pagamento
