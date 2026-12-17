@@ -125,10 +125,10 @@ export function PortalHome() {
           <circle cx="26" cy="50" r="2.5" />
         </svg>
 
-        <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 lg:pt-12 lg:pb-0">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Texto e Busca */}
-            <Reveal immediate yOffset={10} className="space-y-6 lg:col-span-6 lg:pb-14">
+            <Reveal immediate yOffset={10} className="space-y-6 py-10 lg:col-span-6 lg:py-14">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/85 px-3.5 py-1 text-xs font-bold text-blue-900 shadow-2xs backdrop-blur-xs">
                 <LottieIcon animationData={LOTTIE_RADAR_ATIVO} className="h-4 w-4" />
                 Sem cadastro para começar • Direto ao ponto
@@ -201,70 +201,31 @@ export function PortalHome() {
               </div>
             </Reveal>
 
-            {/* Lado Direito: Foto Mesclada ao Fundo + Badges Flutuantes */}
+            {/* Lado Direito: Foto Mesclada ao Fundo */}
             <Reveal
               immediate
               delay={100}
               yOffset={10}
-              className="relative flex items-end justify-center lg:col-span-6 lg:self-end"
+              className="relative flex min-h-[260px] items-stretch sm:min-h-[320px] lg:col-span-6 lg:min-h-[420px]"
             >
-              {/* Círculo de halo atrás do estudante */}
+              {/* Foto mesclada suavemente na direita do Hero */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-200/70 via-sky-100/60 to-emerald-100/60 blur-xl sm:h-96 sm:w-96"
-              />
-
-              {/* Badge circular azul flutuante (estilo EduLe) */}
-              <div className="animate-float-slow absolute left-0 top-4 z-20 hidden flex-col items-center sm:flex lg:-left-4 lg:top-8">
-                <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-blue-900 p-2 text-center text-white shadow-xl ring-4 ring-white/80">
-                  <span className="font-mono text-lg font-black leading-none">10/dia</span>
-                  <span className="mt-1 text-[10px] font-semibold leading-tight text-blue-100">
-                    Questões Grátis
-                  </span>
-                </div>
-                {/* Seta curva apontando para o estudante */}
-                <svg
-                  aria-hidden="true"
-                  className="-mt-1 ml-12 h-8 w-12 text-blue-700/70"
-                  viewBox="0 0 60 40"
-                  fill="none"
-                >
-                  <path
-                    d="M4 6C16 26 36 30 54 22"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M48 18L55 22L50 28"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
-              {/* Foto mesclada suavemente no fundo do Hero (sem borda/caixa dura) */}
-              <div className="relative w-full max-w-[560px]">
-                <div
-                  className="relative aspect-[16/10] w-full overflow-hidden"
-                  style={{
-                    WebkitMaskImage:
-                      "radial-gradient(ellipse 74% 80% at 52% 52%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.85) 66%, rgba(0,0,0,0) 96%)",
-                    maskImage:
-                      "radial-gradient(ellipse 74% 80% at 52% 52%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.85) 66%, rgba(0,0,0,0) 96%)",
-                  }}
-                >
-                  <Image
-                    src="/images/estudo-foco.webp"
-                    alt="Concurseiro focado estudando com caderno de prova e notebook"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center scale-[1.03]"
-                  />
-                </div>
+                className="relative h-full w-full overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.35) 100%)",
+                  maskImage:
+                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.35) 100%)",
+                }}
+              >
+                <Image
+                  src="/images/hero-estudante.jpg"
+                  alt="Concurseira focada resolvendo simulado com caneta azul e notebook"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
               </div>
             </Reveal>
           </div>

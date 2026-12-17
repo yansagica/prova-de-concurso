@@ -96,6 +96,17 @@ export default function TermosPage() {
           ),
         },
         {
+          title: "Reajustes e alterações de preço",
+          content: (
+            <p>
+              Os valores dos planos e passes podem ser reajustados ou atualizados a
+              qualquer momento para novas contratações. Para assinaturas recorrentes já
+              ativas, o valor contratado é mantido durante o ciclo vigente e eventuais
+              alterações para renovações futuras serão comunicadas previamente ao usuário.
+            </p>
+          ),
+        },
+        {
           title: "Atualizações legislativas e isenção de responsabilidade",
           content: (
             <p>
