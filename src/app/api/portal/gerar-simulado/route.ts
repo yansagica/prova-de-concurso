@@ -9,6 +9,7 @@ export async function POST(request: Request) {
       bancaSlug?: string;
       disciplinaSlug?: string;
       quantidade?: number;
+      modo?: "erros";
     };
 
     const supabase = await createClient();
@@ -63,6 +64,52 @@ export async function POST(request: Request) {
     let titulo = "Simulado Personalizado";
     let bancaLabel = "Múltiplas Bancas";
     let disciplinaLabel = "Geral";
+
+    if (body.modo === "erros") {
+      if (!user) {
+        return NextResponse.json(
+          { error: "Faça login para refazer suas questões erradas." },
+          { status: 401 }
+        );
+      }
+      if (!isPro) {
+        return NextResponse.json(
+          { error: "Recurso exclusivo para assinantes PRO." },
+          { status: 403 }
+        );
+      }
+
+      const { data: historicoRespostas } = await supabase
+        .from("respostas_usuarios")
+        .select("questao_id, acertou")
+        .eq("user_id", user.id)
+        .order("respondido_em", { ascending: false })
+        .limit(500);
+
+      // Considerar apenas o resultado mais recente de cada questão
+      const ultimoStatusPorQuestao = new Map<string, boolean>();
+      for (const r of historicoRespostas ?? []) {
+        if (!ultimoStatusPorQuestao.has(r.questao_id)) {
+          ultimoStatusPorQuestao.set(r.questao_id, r.acertou);
+        }
+      }
+
+      const questoesErrosIds = Array.from(ultimoStatusPorQuestao.entries())
+        .filter(([, acertou]) => !acertou)
+        .map(([questaoId]) => questaoId);
+
+      if (questoesErrosIds.length === 0) {
+        return NextResponse.json(
+          { error: "Você ainda não possui questões erradas para revisar." },
+          { status: 404 }
+        );
+      }
+
+      query = query.in("id", questoesErrosIds);
+      titulo = "Caderno de Erros — Revisão";
+      bancaLabel = "Questões Erradas";
+      disciplinaLabel = "Revisão";
+    }
 
     if (body.provaId) {
       query = query.eq("prova_id", body.provaId);
