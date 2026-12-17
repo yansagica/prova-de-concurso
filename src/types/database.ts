@@ -243,6 +243,7 @@ export interface Database {
           numero_na_prova: number | null;
           ano: number;
           tipo: TipoQuestao;
+          origem?: "oficial" | "ia_inedita";
           enunciado: string;
           alternativas: AlternativaItem[];
           gabarito: string;
@@ -268,6 +269,7 @@ export interface Database {
           numero_na_prova?: number | null;
           ano: number;
           tipo?: TipoQuestao;
+          origem?: "oficial" | "ia_inedita";
           enunciado: string;
           alternativas: AlternativaItem[];
           gabarito: string;
@@ -292,6 +294,7 @@ export interface Database {
           numero_na_prova?: number | null;
           ano?: number;
           tipo?: TipoQuestao;
+          origem?: "oficial" | "ia_inedita";
           enunciado?: string;
           alternativas?: AlternativaItem[];
           gabarito?: string;
@@ -394,6 +397,8 @@ export interface Database {
           is_admin: boolean;
           questoes_hoje_count: number;
           questoes_hoje_data: string;
+          ia_geracoes_hoje_count: number;
+          ia_geracoes_hoje_data: string;
           created_at: string;
           updated_at: string;
         };
@@ -406,6 +411,8 @@ export interface Database {
           is_admin?: boolean;
           questoes_hoje_count?: number;
           questoes_hoje_data?: string;
+          ia_geracoes_hoje_count?: number;
+          ia_geracoes_hoje_data?: string;
           created_at?: string;
           updated_at?: string;
         };
@@ -417,6 +424,8 @@ export interface Database {
           is_admin?: boolean;
           questoes_hoje_count?: number;
           questoes_hoje_data?: string;
+          ia_geracoes_hoje_count?: number;
+          ia_geracoes_hoje_data?: string;
           updated_at?: string;
         };
         Relationships: [];
@@ -494,6 +503,7 @@ export interface Database {
           numero_na_prova: number | null;
           ano: number;
           tipo: TipoQuestao;
+          origem?: "oficial" | "ia_inedita";
           enunciado: string;
           alternativas: AlternativaItem[];
           gabarito: string;

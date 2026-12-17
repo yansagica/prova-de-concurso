@@ -19,6 +19,7 @@ import { createClient } from "@/lib/supabase/client";
 const NAV_LINKS = [
   { href: "/", label: "Simulados" },
   { href: "/#bancas", label: "Bancas" },
+  { href: "/gerador-ia", label: "Gerador IA (PRO)" },
   { href: "/planos", label: "Planos PRO" },
   { href: "/admin/importar", label: "Importar Prova (Admin)" },
 ];
@@ -72,7 +73,7 @@ export function Navbar() {
     : usuario?.email?.split("@")[0] ?? "Aluno";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center group">
