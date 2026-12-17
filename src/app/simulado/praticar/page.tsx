@@ -14,6 +14,7 @@ function PraticarConteudo() {
   const disciplinaSlug = searchParams.get("disciplina") ?? undefined;
   const qtdParam = searchParams.get("qtd");
   const quantidade = qtdParam ? Number(qtdParam) : undefined;
+  const modo = searchParams.get("modo") ?? undefined;
 
   const [simulado, setSimulado] = useState<SimuladoCatalogo | null>(null);
   const [carregando, setCarregando] = useState(true);
@@ -33,6 +34,7 @@ function PraticarConteudo() {
             bancaSlug,
             disciplinaSlug,
             quantidade,
+            modo,
           }),
         });
         const data = await res.json();

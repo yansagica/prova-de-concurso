@@ -96,13 +96,14 @@ export async function GET() {
         }))
         .sort((a, b) => b.total - a.total);
 
-      // Caderno de Erros: últimas questões erradas (sem repetir a mesma questão)
-      const errosVistos = new Set<string>();
+      // Caderno de Erros: apenas questões cujo resultado mais recente ainda seja erro
+      const questoesVistas = new Set<string>();
       for (const r of respostas) {
-        if (r.acertou || errosVistos.has(r.questao_id)) continue;
+        if (questoesVistas.has(r.questao_id)) continue;
+        questoesVistas.add(r.questao_id);
+        if (r.acertou) continue;
         const q = qMap.get(r.questao_id);
         if (!q) continue;
-        errosVistos.add(r.questao_id);
         cadernoErros.push({
           questaoId: q.id,
           enunciado: q.enunciado,

@@ -230,16 +230,25 @@ export default function MinhaContaPage() {
 
         {/* Caderno de Erros Automático */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-7">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Award className="h-4 w-4 text-rose-600" />
               <h2 className="text-sm font-extrabold text-slate-900">
                 Caderno de Erros Automático
               </h2>
+              <span className="font-mono text-[11px] font-semibold text-slate-500">
+                ({cadernoErros.length})
+              </span>
             </div>
-            <span className="font-mono text-[11px] font-semibold text-slate-500">
-              {cadernoErros.length} item(ns)
-            </span>
+            {isPro && cadernoErros.length > 0 && (
+              <Link
+                href="/simulado/praticar?modo=erros"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:bg-rose-700"
+              >
+                <Play className="h-3 w-3 fill-current" />
+                Refazer só as que errei
+              </Link>
+            )}
           </div>
 
           {!isPro ? (

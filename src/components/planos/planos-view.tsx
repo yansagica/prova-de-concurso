@@ -137,42 +137,8 @@ export function PlanosView() {
                 tradicionais.
               </p>
 
-              {/* Toggle Mensal vs Anual + Micro-âncora de preço */}
-              <div className="space-y-3 pt-1">
-                <div className="inline-flex items-center rounded-2xl border border-blue-200 bg-white p-1.5 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setCiclo("mensal")}
-                    className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                      ciclo === "mensal"
-                        ? "bg-blue-900 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Plano Mensal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCiclo("anual")}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                      ciclo === "anual"
-                        ? "bg-blue-900 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Plano Anual
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                        ciclo === "anual"
-                          ? "bg-emerald-500 text-white"
-                          : "bg-emerald-100 text-emerald-800"
-                      }`}
-                    >
-                      -50% OFF
-                    </span>
-                  </button>
-                </div>
-
+              {/* Micro-âncora de preço */}
+              <div className="pt-1">
                 <div className="flex items-center justify-center gap-2 text-xs font-medium text-slate-600 lg:justify-start">
                   <LottieIcon
                     animationData={LOTTIE_CHECK_APROVACAO}
@@ -244,6 +210,43 @@ export function PlanosView() {
 
       {/* ─── CARDS DE PREÇO (3 COLUNAS COM PRO EM DESTAQUE NAVY) ─── */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Toggle Mensal vs Anual */}
+        <div className="mb-8 flex justify-center">
+          <div className="inline-flex items-center rounded-2xl border border-blue-200 bg-white p-1.5 shadow-xs">
+            <button
+              type="button"
+              onClick={() => setCiclo("mensal")}
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                ciclo === "mensal"
+                  ? "bg-blue-900 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Plano Mensal
+            </button>
+            <button
+              type="button"
+              onClick={() => setCiclo("anual")}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                ciclo === "anual"
+                  ? "bg-blue-900 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Plano Anual
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                  ciclo === "anual"
+                    ? "bg-emerald-500 text-white"
+                    : "bg-emerald-100 text-emerald-800"
+                }`}
+              >
+                -50% OFF
+              </span>
+            </button>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           {/* 1. PLANO GRÁTIS */}
           <Reveal delay={0} className="flex flex-col">
@@ -473,6 +476,11 @@ export function PlanosView() {
           </div>
           </Reveal>
         </div>
+
+        <p className="mt-6 text-center text-xs text-slate-500">
+          * Os valores dos planos podem sofrer reajustes futuros sem aviso prévio.
+          Assinaturas ativas mantêm o valor contratado até o fim do ciclo vigente.
+        </p>
       </section>
 
       {/* ─── TABELA COMPARATIVA RÁPIDA ─── */}
