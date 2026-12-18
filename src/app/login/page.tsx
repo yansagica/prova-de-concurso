@@ -81,8 +81,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="overflow-x-clip bg-gradient-to-b from-[#EEF4FF]/80 via-slate-50 to-slate-50 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="animate-page-turn relative mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-xl lg:grid-cols-12">
+    <div className="overflow-x-clip bg-gradient-to-b from-[#EEF4FF]/80 via-slate-50 to-slate-50 px-3 py-5 sm:px-6 sm:py-12">
+      <div className="animate-page-turn relative mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-xl sm:rounded-3xl lg:grid-cols-12">
         {/* Sombra de dobra da página (dissipa durante o giro) */}
         <div
           aria-hidden="true"
@@ -92,7 +92,7 @@ export default function LoginPage() {
         {/* Coluna Esquerda Compacta: Foto com Transição Nítida para Navy Sólido */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-blue-950 lg:col-span-5 lg:flex">
           {/* Foto no topo com scrim limpo na base */}
-          <div className="relative h-72 w-full shrink-0">
+          <div className="relative h-80 w-full shrink-0">
             <Image
               src="/images/login-estudante.webp"
               alt="Estudante se preparando para concurso público no notebook"
@@ -125,18 +125,18 @@ export default function LoginPage() {
         </div>
 
         {/* Coluna Direita: Formulário Compacto */}
-        <div className="p-6 sm:p-8 lg:col-span-7">
-          {/* Logo discreta + Tabs lado a lado no topo */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="p-5 sm:p-8 lg:col-span-7">
+          {/* Logo + Tabs responsivos */}
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Image
               src="/images/logo-questaoprova.jpg"
               alt="QuestãoProva"
               width={949}
               height={263}
-              className="h-7 w-auto object-contain"
+              className="h-10 w-auto object-contain sm:h-14"
             />
 
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+            <div className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:inline-flex sm:w-auto">
               <button
                 type="button"
                 onClick={() => {

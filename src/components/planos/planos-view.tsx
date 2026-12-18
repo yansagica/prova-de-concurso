@@ -29,8 +29,14 @@ const COMPARATIVO_LINHAS = [
     pro: "Ilimitadas",
   },
   {
-    recurso: "Cronômetro & Cartão de Respostas",
+    recurso: "Cartão de Respostas Clicável",
     free: true,
+    passe: true,
+    pro: true,
+  },
+  {
+    recurso: "Cronômetro de prova",
+    free: false,
     passe: true,
     pro: true,
   },
@@ -209,7 +215,7 @@ export function PlanosView() {
       )}
 
       {/* ─── BENTO DE PLANOS: PRO HERO HORIZONTAL + 2 OPÇÕES ABAIXO ─── */}
-      <section className="mx-auto max-w-5xl space-y-6 px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         {/* 1. HERO CARD: PROVA DE CONCURSO PRO */}
         <Reveal delay={0}>
           <div className="relative overflow-hidden rounded-3xl border border-blue-800 bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white shadow-2xl shadow-blue-950/25">
@@ -451,7 +457,7 @@ export function PlanosView() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <span>Cronômetro e cartão de respostas clicável</span>
+                  <span>Cartão de respostas clicável</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -547,7 +553,7 @@ export function PlanosView() {
 
       {/* ─── TABELA COMPARATIVA RÁPIDA ─── */}
       <Reveal delay={60}>
-      <section className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
           <div className="border-b border-slate-100 px-6 py-5">
             <h2 className="text-lg font-extrabold text-slate-900">
@@ -601,7 +607,7 @@ export function PlanosView() {
 
       {/* ─── GARANTIA + BANNER MESCLADO ─── */}
       <Reveal delay={60}>
-      <section className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-[#EEF4FF] via-[#F4F8FF] to-white shadow-xs">
           <div className="grid grid-cols-1 items-center md:grid-cols-12">
             <div className="relative h-52 w-full md:col-span-5 md:h-full md:min-h-[220px]">

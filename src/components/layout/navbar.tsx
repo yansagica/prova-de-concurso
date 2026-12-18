@@ -197,14 +197,16 @@ export function Navbar() {
               <Crown className="h-4 w-4 text-amber-600" />
               Planos e Passe Reta Final
             </Link>
-            <Link
-              href="/admin/importar"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              <UploadCloud className="h-4 w-4 text-slate-600" />
-              Importar Prova PDF (Admin)
-            </Link>
+            {usuario?.isAdmin && (
+              <Link
+                href="/admin/importar"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                <UploadCloud className="h-4 w-4 text-slate-600" />
+                Importar Prova PDF (Admin)
+              </Link>
+            )}
             <Link
               href="/login"
               onClick={() => setMobileOpen(false)}

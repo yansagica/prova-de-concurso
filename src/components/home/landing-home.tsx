@@ -10,7 +10,6 @@ import {
   Clock,
   Crown,
   ShieldCheck,
-  Sparkles,
   Target,
   Zap,
 } from "lucide-react";
@@ -98,7 +97,6 @@ export function LandingHome() {
               className="space-y-5 text-center lg:col-span-6 lg:text-left"
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/85 px-3.5 py-1 text-xs font-bold text-blue-900 shadow-xs">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
                 Plataforma de Simulados para Concursos Públicos
               </span>
 
@@ -152,12 +150,6 @@ export function LandingHome() {
             <Reveal immediate yOffset={12} delay={80} className="lg:col-span-6">
               <div
                 className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                  maskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                }}
               >
                 <Image
                   src="/images/home-hero.jpg"
@@ -212,12 +204,6 @@ export function LandingHome() {
           <Reveal className="lg:col-span-5">
             <div
               className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl lg:aspect-[4/3]"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                maskImage:
-                  "linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-              }}
             >
               <Image
                 src="/images/home-diferenciais.jpg"
@@ -287,12 +273,6 @@ export function LandingHome() {
           <Reveal delay={100} className="lg:col-span-6">
             <div
               className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                maskImage:
-                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-              }}
             >
               <Image
                 src="/images/home-steps.jpg"
@@ -344,12 +324,6 @@ export function LandingHome() {
 
               <div
                 className="relative aspect-[16/10] w-full lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[280px]"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                  maskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.75) 100%)",
-                }}
               >
                 <Image
                   src="/images/home-cta.jpg"

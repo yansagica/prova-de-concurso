@@ -577,7 +577,7 @@ export function PortalHome() {
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <div className="text-xs leading-relaxed text-slate-700">
                     <strong className="text-slate-900">Plano Grátis (c/ anúncios):</strong>{" "}
-                    15 questões por dia, cronômetro de prova e gabarito oficial (A–E).
+                    15 questões por dia, cartão de respostas e gabarito oficial (A–E).
                   </div>
                 </div>
 
