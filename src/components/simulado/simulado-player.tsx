@@ -458,7 +458,7 @@ export function SimuladoPlayer({ simulado }: SimuladoPlayerProps) {
                           href="/planos"
                           className="mt-2 rounded-lg bg-blue-900 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-blue-800"
                         >
-                          Desbloquear por R$ 119,90/ano (ou R$ 19,90/mês)
+                          Desbloquear por R$ 179/ano (ou R$ 19,90/mês)
                         </Link>
                       </div>
                     </div>

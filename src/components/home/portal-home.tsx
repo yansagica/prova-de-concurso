@@ -585,7 +585,7 @@ export function PortalHome() {
                   <Crown className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                   <div className="text-xs leading-relaxed text-slate-700">
                     <strong className="text-slate-900">
-                      PRO (R$ 119,90/ano ou R$ 19,90/mês):
+                      PRO (R$ 179/ano ou R$ 19,90/mês):
                     </strong>{" "}
                     Explicação alternativa por alternativa, Caderno de Erros automático e
                     zero anúncios.
@@ -682,7 +682,7 @@ export function PortalHome() {
                       href="/planos"
                       className="mt-2 rounded-lg bg-amber-500 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-amber-600"
                     >
-                      Liberar a partir de R$ 9,99/mês (anual)
+                      Liberar a partir de R$ 14,92/mês (anual)
                     </Link>
                   </div>
                 </div>
