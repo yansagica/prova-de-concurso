@@ -129,8 +129,8 @@ export default function LoginPage() {
           {/* Logo discreta + Tabs lado a lado no topo */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Image
-              src="/logo.png"
-              alt="Prova de Concurso"
+              src="/images/logo-questaoprova.jpg"
+              alt="QuestãoProva"
               width={949}
               height={263}
               className="h-7 w-auto object-contain"

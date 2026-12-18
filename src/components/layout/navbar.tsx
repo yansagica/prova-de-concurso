@@ -17,8 +17,8 @@ import {
 import { createClient } from "@/lib/supabase/client";
 
 const NAV_LINKS = [
-  { href: "/", label: "Simulados" },
-  { href: "/#bancas", label: "Bancas" },
+  { href: "/", label: "Home" },
+  { href: "/simulados", label: "Simulados" },
   { href: "/gerador-ia", label: "Gerador IA (PRO)" },
   { href: "/planos", label: "Planos PRO" },
   { href: "/admin/importar", label: "Importar Prova (Admin)" },
@@ -33,6 +33,7 @@ export function Navbar() {
     email: string | null;
     plano: string;
     isPro: boolean;
+    isAdmin: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -43,12 +44,14 @@ export function Navbar() {
         if (!ativo) return;
         if (data?.user) {
           const plano = data.perfil?.plano ?? "free";
-          const isPro = Boolean(data.perfil?.is_admin || plano !== "free");
+          const isAdmin = Boolean(data.perfil?.is_admin);
+          const isPro = Boolean(isAdmin || plano !== "free");
           setUsuario({
             nome: data.perfil?.nome ?? null,
             email: data.user.email ?? null,
             plano,
             isPro,
+            isAdmin,
           });
         } else {
           setUsuario(null);
@@ -78,18 +81,22 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center group">
           <Image
-            src="/logo.png"
-            alt="Prova de Concurso"
-            width={949}
-            height={263}
+            src="/images/logo-questaoprova-v2.jpg"
+            alt="QuestãoProva"
+            width={400}
+            height={110}
             priority
-            className="h-9 w-auto object-contain transition-opacity group-hover:opacity-85 sm:h-10"
+            className="h-14 w-auto object-contain transition-opacity group-hover:opacity-85 sm:h-16"
           />
         </Link>
 
         {/* Navegação Desktop */}
         <nav className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((item) => {
+          {NAV_LINKS.filter((item) => {
+            if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
+            if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);
+            return true;
+          }).map((item) => {
             const active =
               item.href === "/"
                 ? pathname === "/"

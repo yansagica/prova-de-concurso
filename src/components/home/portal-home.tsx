@@ -188,7 +188,7 @@ export function PortalHome() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  10 questões grátis todo dia
+                  15 questões grátis todo dia
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-blue-700" />
@@ -492,7 +492,7 @@ export function PortalHome() {
                 Estude em qualquer lugar
               </span>
               <h2 className="text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
-                Resolva 10 questões grátis por dia no{" "}
+                Resolva 15 questões grátis por dia no{" "}
                 <span className="text-blue-800">celular ou computador</span>
               </h2>
               <p className="max-w-lg text-sm leading-relaxed text-slate-600">
@@ -577,7 +577,7 @@ export function PortalHome() {
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <div className="text-xs leading-relaxed text-slate-700">
                     <strong className="text-slate-900">Plano Grátis (c/ anúncios):</strong>{" "}
-                    10 questões por dia, cronômetro de prova e gabarito oficial (A–E).
+                    15 questões por dia, cronômetro de prova e gabarito oficial (A–E).
                   </div>
                 </div>
 

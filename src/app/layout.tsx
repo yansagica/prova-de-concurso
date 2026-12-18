@@ -18,8 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Prova de Concurso — Simulados Online Gratuitos com Gabarito Comentado",
-    template: "%s | Prova de Concurso",
+    default: "QuestãoProva — Simulados Online Gratuitos com Gabarito Comentado",
+    template: "%s | QuestãoProva",
   },
   description:
     "Treine com simulados cronometrados de provas reais (FGV, Cebraspe, Vunesp, Cesgranrio). Comece grátis sem cadastro e desbloqueie gabarito comentado e caderno de erros.",

@@ -11,11 +11,11 @@ export function Footer() {
           <div className="space-y-3 md:col-span-2">
             <Link href="/" className="inline-flex items-center">
               <Image
-                src="/logo.png"
-                alt="Prova de Concurso"
+                src="/images/logo-questaoprova-v2.jpg"
+                alt="QuestãoProva"
                 width={949}
                 height={263}
-                className="h-9 w-auto object-contain"
+                className="h-14 w-auto object-contain sm:h-16"
               />
             </Link>
             <p className="max-w-md text-xs leading-relaxed text-slate-500">
@@ -107,7 +107,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-100 pt-6 text-[11px] text-slate-400 sm:flex-row">
           <span>
-            © 2026 Prova de Concurso (provadeconcurso.com.br). Protótipo de Layout MVP.
+            © 2026 QuestãoProva (provadeconcurso.com.br). Protótipo de Layout MVP.
           </span>
           <span>Feito para alta legibilidade no desktop e celular.</span>
         </div>

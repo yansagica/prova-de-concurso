@@ -1,5 +1,5 @@
-import { PortalHome } from "@/components/home/portal-home";
+import { LandingHome } from "@/components/home/landing-home";
 
 export default function HomePage() {
-  return <PortalHome />;
+  return <LandingHome />;
 }

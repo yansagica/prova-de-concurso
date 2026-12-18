@@ -24,7 +24,7 @@ import { Reveal } from "@/components/ui/reveal";
 const COMPARATIVO_LINHAS = [
   {
     recurso: "Questões por dia",
-    free: "Até 10/dia",
+    free: "Até 15/dia",
     passe: "Ilimitadas (90 dias)",
     pro: "Ilimitadas",
   },
@@ -81,12 +81,12 @@ const FAQS = [
   },
   {
     q: "Preciso cadastrar cartão para usar o site grátis?",
-    a: "Não. Você já pode resolver até 10 questões grátis por dia sem nem criar conta. A assinatura só entra quando você quiser treinar sem limites e destravar as explicações completas.",
+    a: "Não. Você já pode resolver até 15 questões grátis por dia sem nem criar conta. A assinatura só entra quando você quiser treinar sem limites e destravar as explicações completas.",
   },
 ];
 
 export function PlanosView() {
-  const [ciclo, setCiclo] = useState<"mensal" | "anual">("anual");
+  const [ciclo, setCiclo] = useState<"mensal" | "semestral" | "anual">("anual");
   const [feedbackPlano, setFeedbackPlano] = useState<string | null>(null);
 
   return (
@@ -208,68 +208,246 @@ export function PlanosView() {
         </div>
       )}
 
-      {/* ─── CARDS DE PREÇO (3 COLUNAS COM PRO EM DESTAQUE NAVY) ─── */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Toggle Mensal vs Anual */}
-        <div className="mb-8 flex justify-center">
-          <div className="inline-flex items-center rounded-2xl border border-blue-200 bg-white p-1.5 shadow-xs">
-            <button
-              type="button"
-              onClick={() => setCiclo("mensal")}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                ciclo === "mensal"
-                  ? "bg-blue-900 text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Plano Mensal
-            </button>
-            <button
-              type="button"
-              onClick={() => setCiclo("anual")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                ciclo === "anual"
-                  ? "bg-blue-900 text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Plano Anual
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                  ciclo === "anual"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-emerald-100 text-emerald-800"
-                }`}
-              >
-                -50% OFF
-              </span>
-            </button>
-          </div>
-        </div>
+      {/* ─── BENTO DE PLANOS: PRO HERO HORIZONTAL + 2 OPÇÕES ABAIXO ─── */}
+      <section className="mx-auto max-w-5xl space-y-6 px-4 sm:px-6">
+        {/* 1. HERO CARD: PROVA DE CONCURSO PRO */}
+        <Reveal delay={0}>
+          <div className="relative overflow-hidden rounded-3xl border border-blue-800 bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white shadow-2xl shadow-blue-950/25">
+            {/* Barra superior com seletor de ciclo integrado */}
+            <div className="flex flex-col items-center justify-between gap-4 border-b border-white/10 bg-white/[0.03] px-6 py-4 sm:flex-row sm:px-8">
+              <div className="flex items-center gap-3">
+                <LottieIcon
+                  animationData={LOTTIE_ESTRELA_PRO}
+                  className="h-7 w-7 shrink-0"
+                />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
+                      <Crown className="h-3.5 w-3.5" /> QuestãoProva PRO
+                    </span>
+                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                      Mais escolhido
+                    </span>
+                  </div>
+                  <p className="text-xs text-blue-200/80">
+                    Acesso completo para treinar sem limites até a sua aprovação
+                  </p>
+                </div>
+              </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+              {/* Seletor de ciclo */}
+              <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-white/15 bg-black/25 p-1">
+                <button
+                  type="button"
+                  onClick={() => setCiclo("mensal")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    ciclo === "mensal"
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "text-blue-200 hover:text-white"
+                  }`}
+                >
+                  Mensal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCiclo("semestral")}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    ciclo === "semestral"
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "text-blue-200 hover:text-white"
+                  }`}
+                >
+                  Semestral
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                      ciclo === "semestral"
+                        ? "bg-emerald-600 text-white"
+                        : "bg-emerald-500/25 text-emerald-300"
+                    }`}
+                  >
+                    Pix -37%
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCiclo("anual")}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    ciclo === "anual"
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "text-blue-200 hover:text-white"
+                  }`}
+                >
+                  Anual
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                      ciclo === "anual"
+                        ? "bg-emerald-600 text-white"
+                        : "bg-emerald-500/25 text-emerald-300"
+                    }`}
+                  >
+                    -50% OFF
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Corpo dividido: Preço + CTA à esquerda | Benefícios em 2 colunas à direita */}
+            <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-4 lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-8">
+                {ciclo === "anual" ? (
+                  <div>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xs font-semibold text-blue-200">12x</span>
+                      <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                        R$ 11,90
+                      </span>
+                      <span className="text-xs font-medium text-blue-200">/mês</span>
+                    </div>
+                    <p className="mt-2 text-xs font-semibold text-emerald-300">
+                      Ou R$ 119,90 à vista no Pix (R$ 9,99/mês)
+                    </p>
+                    <p className="mt-1 text-[11px] text-blue-200/80">
+                      Menos de R$ 0,33 por dia de treino
+                    </p>
+                  </div>
+                ) : ciclo === "semestral" ? (
+                  <div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                        R$ 74,90
+                      </span>
+                      <span className="text-xs font-medium text-blue-200">
+                        à vista no Pix
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs font-semibold text-emerald-300">
+                      Equivale a R$ 12,48/mês (180 dias de acesso)
+                    </p>
+                    <p className="mt-1 text-[11px] text-blue-200/80">
+                      Pagamento único no Pix, sem renovação automática
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                        R$ 19,90
+                      </span>
+                      <span className="text-xs font-medium text-blue-200">/mês</span>
+                    </div>
+                    <p className="mt-2 text-xs text-blue-200">
+                      Cancele em 1 clique quando quiser, sem fidelidade.
+                    </p>
+                  </div>
+                )}
+
+                <div className="space-y-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFeedbackPlano(
+                        ciclo === "anual"
+                          ? "Protótipo: checkout do Plano PRO Anual (R$ 119,90 à vista no Pix ou 12x de R$ 11,90) pronto para conectar ao gateway."
+                          : ciclo === "semestral"
+                            ? "Protótipo: geração de QR Code Pix de R$ 74,90 para o Plano PRO Semestral (180 dias) pronto para conectar ao gateway."
+                            : "Protótipo: checkout do Plano PRO Mensal (R$ 19,90/mês) pronto para conectar ao gateway."
+                      )
+                    }
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-400"
+                  >
+                    {ciclo === "semestral" ? (
+                      <QrCode className="h-4 w-4" />
+                    ) : (
+                      <CreditCard className="h-4 w-4" />
+                    )}
+                    {ciclo === "anual"
+                      ? "Assinar PRO Anual (R$ 119,90 Pix)"
+                      : ciclo === "semestral"
+                        ? "Gerar Pix Semestral (R$ 74,90)"
+                        : "Assinar PRO Mensal (R$ 19,90)"}
+                  </button>
+                  <p className="text-center text-[11px] text-blue-200/75">
+                    Liberação imediata após confirmação do pagamento
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-blue-200/80">
+                  Tudo o que está incluso no PRO:
+                </p>
+                <ul className="grid grid-cols-1 gap-3.5 text-xs text-blue-50 sm:grid-cols-2">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>
+                      <strong className="text-white">Simulados ilimitados</strong> todos os
+                      dias e por banca
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>
+                      <strong className="text-white">Gabarito comentado:</strong> entenda o
+                      porquê de cada alternativa
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>
+                      <strong className="text-white">Caderno de Erros:</strong> gere
+                      simulados só com o que você errou
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>Raio-X de desempenho por matéria e assunto</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 sm:col-span-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>
+                      <strong className="text-white">Modo Foco 100% sem anúncios</strong>{" "}
+                      para estudar sem distrações
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* 2. LINHA INFERIOR: GRÁTIS E PASSE RETA FINAL LADO A LADO */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* 1. PLANO GRÁTIS */}
-          <Reveal delay={0} className="flex flex-col">
+          <Reveal delay={0} className="flex flex-col lg:h-full">
           <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
             <div className="space-y-5">
               <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Grátis
+                <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  Para começar
                 </span>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <span className="text-4xl font-black text-slate-900">R$ 0</span>
-                  <span className="text-xs font-semibold text-slate-500">/para sempre</span>
+                <h2 className="mt-2.5 text-lg font-extrabold text-slate-900">
+                  Plano Grátis
+                </h2>
+                <div className="mt-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-black tracking-tight text-slate-900">
+                      R$ 0
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      /para sempre
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                    Mantido por anúncios discretos. Ideal para testar e resolver um
+                    simulado rápido por dia.
+                  </p>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                  Mantido por anúncios discretos. Ideal para testar e resolver um simulado
-                  rápido por dia.
-                </p>
               </div>
 
               <ul className="space-y-3 border-t border-slate-100 pt-5 text-xs text-slate-700">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <span>Até 10 questões grátis todos os dias</span>
+                  <span>Até 15 questões grátis todos os dias</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -299,150 +477,34 @@ export function PlanosView() {
           </div>
           </Reveal>
 
-          {/* 2. ASSINATURA PRO (DESTAQUE NAVY) */}
-          <Reveal delay={90} className="flex flex-col">
-          <div className="flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-b from-blue-950 via-blue-900 to-blue-900 text-white shadow-2xl shadow-blue-950/25 ring-2 ring-blue-700 transition-all duration-300 hover:-translate-y-0.5 lg:-my-3">
-            {/* Linha superior em degradê + faixa de destaque integrada */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400" />
-            <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-emerald-500/15 via-blue-900/40 to-amber-500/10 px-7 py-3.5">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/35">
-                  <Award className="h-4 w-4" />
-                </span>
-                <div className="leading-tight">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
-                    Melhor Custo-Benefício
-                  </span>
-                  <span className="block text-[10px] font-medium text-blue-200/80">
-                    Plano mais escolhido pelos aprovados
-                  </span>
-                </div>
-              </div>
-              <LottieIcon
-                animationData={LOTTIE_ESTRELA_PRO}
-                className="h-7 w-7 shrink-0"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between p-7">
-            <div className="space-y-5">
-              <div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
-                  <Crown className="h-4 w-4" /> Prova de Concurso PRO
-                </span>
-
-                {ciclo === "anual" ? (
-                  <>
-                    <div className="mt-2.5 flex items-baseline gap-1.5">
-                      <span className="text-xs font-semibold text-blue-200">12x</span>
-                      <span className="text-4xl font-black tracking-tight text-white">
-                        R$ 11,90
-                      </span>
-                      <span className="text-xs font-medium text-blue-200">/mês</span>
-                    </div>
-                    <p className="mt-1.5 text-xs font-semibold text-emerald-300">
-                      Ou R$ 119,90 à vista no Pix (R$ 9,99/mês)
-                    </p>
-                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-200">
-                      Menos de R$ 0,33 por dia de treino
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="mt-2.5 flex items-baseline gap-1.5">
-                      <span className="text-4xl font-black tracking-tight text-white">
-                        R$ 19,90
-                      </span>
-                      <span className="text-xs font-medium text-blue-200">/mês</span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-blue-200">
-                      Cancele em 1 clique quando quiser, sem fidelidade.
-                    </p>
-                  </>
-                )}
-              </div>
-
-              <ul className="space-y-3 border-t border-white/15 pt-5 text-xs text-blue-50">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>
-                    <strong className="text-white">Simulados ilimitados</strong> todos os
-                    dias e por banca
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>
-                    <strong className="text-white">Gabarito comentado completo:</strong>{" "}
-                    entenda por que a certa está certa e o erro das outras 4
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>
-                    <strong className="text-white">Caderno Automático de Erros:</strong>{" "}
-                    gere um simulado só com as que você errou
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>Raio-X de desempenho por matéria e assunto</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>
-                    <strong className="text-white">Modo Foco 100% sem anúncios</strong>
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-7 space-y-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setFeedbackPlano(
-                    ciclo === "anual"
-                      ? "Protótipo: checkout do Plano PRO Anual (R$ 119,90 à vista no Pix ou 12x de R$ 11,90) pronto para conectar ao gateway."
-                      : "Protótipo: checkout do Plano PRO Mensal (R$ 19,90/mês) pronto para conectar ao gateway."
-                  )
-                }
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-400"
-              >
-                <CreditCard className="h-4 w-4" />
-                {ciclo === "anual"
-                  ? "Assinar PRO Anual (R$ 119,90 Pix)"
-                  : "Assinar PRO Mensal (R$ 19,90)"}
-              </button>
-              <p className="text-center text-[11px] text-blue-200/80">
-                Liberação imediata após confirmação do pagamento
-              </p>
-            </div>
-            </div>
-          </div>
-          </Reveal>
-
           {/* 3. PASSE RETA FINAL 90 DIAS (CICLO DE EDITAL) */}
-          <Reveal delay={180} className="flex flex-col">
-          <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+          <Reveal delay={180} className="flex flex-col lg:h-full">
+          <div className="flex flex-1 flex-col justify-between rounded-3xl border border-amber-200/80 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
             <div className="space-y-5">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-amber-800">
                   <Zap className="h-3.5 w-3.5" /> Reta Final • 90 Dias
                 </span>
-                <div className="mt-2.5 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-black text-slate-900">R$ 44,90</span>
-                  <span className="text-xs font-semibold text-slate-500">
-                    único no Pix
-                  </span>
+                <h2 className="mt-2.5 text-lg font-extrabold text-slate-900">
+                  Passe Reta Final
+                </h2>
+                <div className="mt-3 rounded-2xl border border-amber-100 bg-amber-50/60 p-4">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-black tracking-tight text-slate-900">
+                      R$ 44,90
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      único no Pix
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs font-semibold text-emerald-700">
+                    Equivale a R$ 14,96/mês (25% off vs 3 meses avulsos)
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Cobre um ciclo completo de edital (3 meses) para quem{" "}
+                    <strong className="text-slate-900">não quer assinatura nem cartão</strong>.
+                  </p>
                 </div>
-                <p className="mt-1 text-xs font-semibold text-emerald-700">
-                  Equivale a R$ 14,96/mês (25% off vs 3 meses avulsos)
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                  Cobre um ciclo completo de edital (3 meses) para quem{" "}
-                  <strong className="text-slate-800">não quer assinatura nem cartão</strong>.
-                </p>
               </div>
 
               <ul className="space-y-3 border-t border-slate-100 pt-5 text-xs text-slate-700">
