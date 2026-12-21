@@ -40,8 +40,8 @@ const STEPS = [
 
 const STATS = [
   ["120+", "questões publicadas"],
-  ["Cebraspe", "banca inicial"],
-  ["10/dia", "no plano gratuito"],
+  ["Principais bancas", "FGV, Cebraspe, FCC e mais"],
+  ["15/dia", "no plano gratuito"],
   ["R$ 19,90", "PRO mensal"],
 ];
 
@@ -87,7 +87,7 @@ export function LandingHome() {
               </Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
-              {["10 questões grátis por dia", "Sem cartão para começar", "Gabarito comentado"].map(
+              {["15 questões grátis por dia", "Sem cartão para começar", "Gabarito comentado"].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-emerald-600" />
