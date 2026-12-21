@@ -433,10 +433,8 @@ export function PortalHome() {
               15 questões por dia mantêm o ritmo. O PRO acelera sua evolução.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-blue-100">
-              Continue grátis pelo tempo que quiser. Quando o limite diário
-              começar a travar seu treino, o PRO libera questões ilimitadas,
-              explica cada alternativa e faz seus erros voltarem para revisão
-              antes que custem sua vaga.
+              Quando o limite travar seu treino, o PRO libera questões
+              ilimitadas e revisão dos erros.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2 text-xs font-extrabold text-blue-50">
               {["Questões ilimitadas", "Comentário por alternativa", "Revisão automática dos erros", "Desempenho por assunto"].map((item) => (
