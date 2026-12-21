@@ -116,6 +116,10 @@ export function CheckoutView({
   const nomeCompletoRef = useRef(nomeCompleto);
   nomeCompletoRef.current = nomeCompleto;
 
+  useEffect(() => {
+    setPlanoId(planoInicial);
+  }, [planoInicial]);
+
   const plano = PLANOS_CHECKOUT[planoId];
   const temMpPublicKey = Boolean(mpPublicKey.trim());
 

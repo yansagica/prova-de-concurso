@@ -48,6 +48,7 @@ async function CheckoutContent({ searchParams }: CheckoutPageProps) {
 
   return (
     <CheckoutView
+      key={planoInicial}
       planoInicial={planoInicial}
       usuario={{
         id: user.id,
