@@ -14,28 +14,28 @@ import {
 const FEATURES = [
   {
     icon: BookOpenCheck,
-    title: "Gabarito comentado",
+    title: "Comentário em cada alternativa",
     description:
-      "Entenda por que a alternativa correta está certa e onde as demais tentam induzir ao erro.",
+      "Não decore a letra. Veja a pegadinha, o fundamento da resposta e por que cada alternativa errada foi feita para te confundir.",
   },
   {
     icon: RotateCcw,
-    title: "Revisão dos seus erros",
+    title: "Nunca erre a mesma questão duas vezes",
     description:
-      "As questões erradas voltam para uma fila de revisão, sem você montar listas manualmente.",
+      "Cada erro vira revisão direcionada automaticamente. Você volta exatamente no ponto que está custando sua aprovação.",
   },
   {
     icon: BarChart3,
-    title: "Desempenho por assunto",
+    title: "Descubra o que está travando sua nota",
     description:
-      "Identifique quais disciplinas estão custando pontos e direcione o próximo treino.",
+      "Veja por disciplina e assunto onde você perde pontos e pare de gastar horas estudando o que já domina.",
   },
 ];
 
 const STEPS = [
-  ["01", "Escolha o treino", "Filtre por banca, disciplina ou prova publicada."],
-  ["02", "Resolva no cronômetro", "Treine ritmo, leitura e decisão sob pressão."],
-  ["03", "Revise o que errou", "Use o comentário e refaça os pontos fracos."],
+  ["01", "Escolha sua banca", "Comece pelas questões que realmente caem na sua prova."],
+  ["02", "Treine como no dia da prova", "Cronômetro ligado, pressão real e decisão rápida sem chute no escuro."],
+  ["03", "Transforme erro em ponto", "Revise o comentário, refaça seus pontos fracos e acompanhe a evolução."],
 ];
 
 const STATS = [
@@ -61,33 +61,34 @@ export function LandingHome() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.13em] text-blue-900 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Questões reais comentadas
+              Questões reais · Gabarito comentado
             </span>
             <h1 className="mt-7 text-5xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl xl:text-[72px]">
-              Treine pela banca.
-              <span className="block text-blue-800">Corrija pelo erro.</span>
+              Pare de errar
+              <span className="block text-blue-800">a mesma questão duas vezes.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Resolva questões oficiais no cronômetro, entenda a pegadinha de
-              cada alternativa e transforme seus erros em revisão direcionada.
+              Resolva questões oficiais no cronômetro, descubra exatamente onde
+              a banca te derruba e transforme cada erro em revisão direcionada
+              até ele virar ponto na prova.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/simulados"
                 className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-7 text-base font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700"
               >
-                Resolver questões grátis
+                Começar minhas 10 questões grátis
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
                 href="/planos"
                 className="inline-flex h-14 items-center justify-center rounded-2xl border border-slate-300 bg-white px-7 text-base font-extrabold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-900"
               >
-                Conhecer o PRO
+                Quero treinar sem limites
               </Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
-              {["10 questões grátis por dia", "Sem cartão para começar", "Gabarito comentado"].map(
+              {["10 questões grátis todos os dias", "Sem cartão e sem compromisso", "Comentário em cada alternativa"].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-emerald-600" />
@@ -137,12 +138,13 @@ export function LandingHome() {
               Método de revisão
             </p>
             <h2 className="mt-3 max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-              Feito para revisar, não só responder.
+              Responder qualquer site faz. Aqui você aprende com o erro.
             </h2>
           </div>
           <p className="max-w-xl text-lg leading-8 text-slate-600">
-            O valor não está em acumular questões. Está em descobrir o padrão
-            dos seus erros e voltar neles até o assunto deixar de custar pontos.
+            Acumular questões sem revisar só repete o mesmo erro com mais
+            confiança. O QuestãoProva mostra o padrão das suas falhas e coloca
+            você de volta nelas até o assunto deixar de custar pontos.
           </p>
         </div>
 
@@ -186,17 +188,17 @@ export function LandingHome() {
                 Como funciona
               </p>
               <h2 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-                Um fluxo simples para estudar todos os dias.
+                Seu treino diário, sem perder tempo organizando material.
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
-                Sem montar planilha, sem caçar gabarito em PDF e sem perder o
-                que você errou na semana passada.
+                Nada de planilha, PDF perdido ou gabarito solto. Você entra,
+                resolve, entende o erro e sabe exatamente o que revisar depois.
               </p>
               <Link
                 href="/simulados"
                 className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#0B2D63] px-6 text-sm font-extrabold text-white transition hover:bg-blue-800"
               >
-                Ver simulados <ArrowRight className="h-4 w-4" />
+                Escolher meu simulado <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_24px_60px_rgba(11,45,99,0.14)]">
@@ -229,18 +231,18 @@ export function LandingHome() {
               <ShieldCheck className="h-4 w-4" /> Preço claro, sem fidelidade no mensal
             </p>
             <h2 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-              Comece grátis. Assine quando o treino pedir mais.
+              Comece grátis hoje. Desbloqueie quando quiser acelerar.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-blue-100">
-              O PRO libera questões ilimitadas, comentários completos e revisão
-              automática dos erros.
+              Com o PRO, você treina sem limite diário, destrava todos os
+              comentários e deixa a revisão dos erros no automático.
             </p>
             <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
               <Link
                 href="/planos"
                 className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 text-base font-extrabold text-white transition hover:bg-emerald-400"
               >
-                Ver planos <ArrowRight className="h-5 w-5" />
+                Desbloquear o PRO <ArrowRight className="h-5 w-5" />
               </Link>
               <p>
                 <span className="block text-sm font-bold text-blue-200">a partir de</span>
