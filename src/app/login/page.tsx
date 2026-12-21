@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { StudyAnimation } from "@/components/login/study-animation";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -99,6 +100,7 @@ export default function LoginPage() {
               className="object-cover object-top"
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2D63] to-transparent" />
+            <StudyAnimation />
           </div>
           <div className="flex flex-1 flex-col justify-between p-9">
           <div>
@@ -116,6 +118,9 @@ export default function LoginPage() {
 
         {/* Coluna Direita: Formulário Compacto */}
         <div className="p-5 sm:p-8 lg:col-span-7">
+          <div className="mb-1 flex justify-center lg:hidden">
+            <StudyAnimation className="relative scale-[0.72]" />
+          </div>
           {/* Logo + Tabs responsivos */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
 <BrandLogo />
@@ -152,7 +157,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div>
+          <div key={aba} className="animate-page-flip-soft">
           <div className="mt-5">
             <h2 className="text-lg font-extrabold text-slate-900">
               {aba === "login" ? "Acesse sua conta" : "Crie sua conta grátis"}
