@@ -97,8 +97,7 @@ export default function LoginPage() {
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2D63] to-transparent" />
           </div>
-          <div className="flex flex-1 flex-col justify-between p-9 pt-2">
-          <BrandLogo inverse />
+          <div className="flex flex-1 flex-col justify-between p-9">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">Área do concurseiro</p>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.035em]">Salve seus simulados e acompanhe cada evolução.</h1>

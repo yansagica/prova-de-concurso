@@ -15,6 +15,7 @@ import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/ui/brand-logo";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/simulados", label: "Simulados" },
   { href: "/gerador-ia", label: "Questões inéditas" },
   { href: "/planos", label: "Planos" },
