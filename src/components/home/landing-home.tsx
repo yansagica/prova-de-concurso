@@ -239,10 +239,11 @@ export function LandingHome() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="grid overflow-hidden rounded-[32px] bg-[#0B2D63] text-white shadow-[0_32px_80px_rgba(11,45,99,0.22)] lg:grid-cols-[1fr_.9fr]">
-          <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-            <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+      <section className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div className="relative grid overflow-hidden rounded-[36px] border border-blue-300/20 bg-[radial-gradient(circle_at_12%_0%,rgba(0,201,133,0.28),transparent_34%),linear-gradient(135deg,#0D3674_0%,#0B2D63_52%,#061D42_100%)] text-white shadow-[0_36px_90px_rgba(11,45,99,0.30)] ring-1 ring-white/10 lg:grid-cols-[1.02fr_.98fr]">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-emerald-400/15 blur-3xl" />
+          <div className="relative flex flex-col justify-center p-8 sm:p-11 lg:p-13">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
               <ShieldCheck className="h-4 w-4" /> Menos que uma taxa de inscrição
             </p>
             <h2 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
@@ -253,7 +254,14 @@ export function LandingHome() {
               limite, entenda cada alternativa e faça seus erros voltarem para
               revisão antes que eles custem sua vaga.
             </p>
-            <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
+            <ul className="mt-7 flex flex-wrap gap-2 text-xs font-extrabold text-blue-50">
+              {["15 questões grátis/dia", "Comentário por alternativa", "Revisão automática"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur">
+                  <Check className="h-3.5 w-3.5 text-emerald-300" /> {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
               <Link
                 href="/planos"
                 className="group relative inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00C985_0%,#00A86B_55%,#047857_100%)] px-3 text-[13px] min-[420px]:text-sm sm:px-7 sm:text-base xl:px-8 font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38),inset_0_1px_0_rgba(255,255,255,0.38)] ring-1 ring-emerald-300/40 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,168,107,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/40 active:translate-y-0"
@@ -268,15 +276,25 @@ export function LandingHome() {
               </p>
             </div>
           </div>
-          <div className="relative min-h-[340px]">
+          <div className="relative min-h-[320px] lg:min-h-[520px]">
             <Image
-              src="/images/home-cta.jpg"
-              alt="Estudantes comemorando evolução nos simulados"
+              src="/images/home-cta-v2.svg"
+              alt="Concurseira comemorando um acerto durante os estudos à noite"
               fill
-              quality={92}
+              unoptimized
               sizes="(max-width: 1024px) 100vw, 44vw"
-              className="object-cover"
+              className="object-cover object-[68%_center]"
             />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,29,66,0.72)_0%,rgba(6,29,66,0.18)_34%,transparent_62%),linear-gradient(0deg,rgba(6,29,66,0.45),transparent_45%)]" />
+            <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#061D42]/70 px-4 py-3 shadow-2xl backdrop-blur-md sm:bottom-6 sm:left-6">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400 text-emerald-950">
+                <Check className="h-6 w-6" strokeWidth={3} />
+              </span>
+              <span>
+                <strong className="block text-sm font-extrabold">Erro revisado</strong>
+                <span className="block text-xs font-semibold text-blue-100">não volta a custar ponto</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
