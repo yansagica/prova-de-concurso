@@ -76,7 +76,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* Logo */}
         <Link href="/" aria-label="QuestãoProva — página inicial" className="shrink-0">
           <BrandLogo />
@@ -172,7 +172,7 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col" aria-label="Menu principal">
+          <nav className="mx-auto flex max-w-[1440px] flex-col" aria-label="Menu principal">
             {NAV_LINKS.filter((item) => {
               if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
               if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);

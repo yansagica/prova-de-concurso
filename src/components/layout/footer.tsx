@@ -25,7 +25,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white print:hidden">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_.7fr_.7fr]">
           <div>
             <Link href="/" aria-label="QuestãoProva — página inicial">
