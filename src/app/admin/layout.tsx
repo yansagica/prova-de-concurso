@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+// A área administrativa depende da sessão e deve ser renderizada por requisição.
+export const instant = false;
+
 export default async function AdminLayout({
   children,
 }: {

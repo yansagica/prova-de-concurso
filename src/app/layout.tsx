@@ -18,11 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "QuestãoProva — Simulados Online Gratuitos com Gabarito Comentado",
+    default: "QuestãoProva — Questões de concurso com gabarito comentado",
     template: "%s | QuestãoProva",
   },
   description:
-    "Treine com simulados cronometrados de provas reais (FGV, Cebraspe, Vunesp, Cesgranrio). Comece grátis sem cadastro e desbloqueie gabarito comentado e caderno de erros.",
+    "Resolva questões reais de concurso no cronômetro, entenda cada alternativa com gabarito comentado e revise seus erros. Comece grátis.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="min-h-full flex flex-col bg-white text-slate-950">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Mail,
@@ -15,6 +14,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/ui/brand-logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -81,60 +81,28 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="overflow-x-clip bg-gradient-to-b from-[#EEF4FF]/80 via-slate-50 to-slate-50 px-3 py-5 sm:px-6 sm:py-12">
-      <div className="animate-page-turn relative mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-xl sm:rounded-3xl lg:grid-cols-12">
-        {/* Sombra de dobra da página (dissipa durante o giro) */}
-        <div
-          aria-hidden="true"
-          className="animate-page-shade pointer-events-none absolute inset-0 z-30 bg-gradient-to-r from-slate-900/45 via-slate-900/10 to-transparent"
-        />
+    <div className="bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)] px-4 py-8 sm:px-6 sm:py-14">
+      <div className="relative mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12">
 
-        {/* Coluna Esquerda Compacta: Foto com Transição Nítida para Navy Sólido */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-blue-950 lg:col-span-5 lg:flex">
-          {/* Foto no topo com scrim limpo na base */}
-          <div className="relative h-80 w-full shrink-0">
-            <Image
-              src="/images/login-estudante.webp"
-              alt="Estudante se preparando para concurso público no notebook"
-              fill
-              priority
-              sizes="(max-width: 1024px) 0vw, 38vw"
-              className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-blue-950 via-blue-950/75 to-transparent"
-            />
-          </div>
-
-          <div className="relative z-10 flex-1 space-y-2.5 bg-blue-950 px-7 pb-7 pt-2 text-white">
-            <span className="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-              Área do Concurseiro
-            </span>
-            <h1 className="text-xl font-extrabold leading-snug text-white">
-              Salve seus simulados e acompanhe cada evolução.
-            </h1>
-            <p className="text-xs leading-relaxed text-blue-100/90">
-              Histórico de notas, Caderno de Erros e acesso PRO em qualquer dispositivo.
-            </p>
-            <div className="flex items-center gap-1.5 pt-2 text-[11px] font-medium text-blue-200">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+        <div className="relative hidden flex-col justify-between bg-[#0B2D63] p-9 text-white lg:col-span-5 lg:flex">
+          <BrandLogo inverse />
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">Área do concurseiro</p>
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.035em]">Salve seus simulados e acompanhe cada evolução.</h1>
+            <p className="mt-4 text-sm leading-6 text-blue-100">Histórico de notas, caderno de erros e acesso PRO em qualquer dispositivo.</p>
+            <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-blue-100">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-300" />
               <span>Simulados grátis não exigem login.</span>
             </div>
           </div>
+          <p className="text-xs leading-5 text-blue-200">Questões oficiais e inéditas identificadas separadamente.</p>
         </div>
 
         {/* Coluna Direita: Formulário Compacto */}
         <div className="p-5 sm:p-8 lg:col-span-7">
           {/* Logo + Tabs responsivos */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Image
-              src="/images/logo-questaoprova.jpg"
-              alt="QuestãoProva"
-              width={949}
-              height={263}
-              className="h-10 w-auto object-contain sm:h-14"
-            />
+<BrandLogo />
 
             <div className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:inline-flex sm:w-auto">
               <button
@@ -168,7 +136,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div key={aba} className="animate-page-flip-soft">
+          <div key={aba}>
           <div className="mt-5">
             <h2 className="text-lg font-extrabold text-slate-900">
               {aba === "login" ? "Acesse sua conta" : "Crie sua conta grátis"}

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
@@ -11,17 +10,16 @@ import {
   LogIn,
   LogOut,
   User,
-  BookOpen,
-  UploadCloud,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/ui/brand-logo";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
   { href: "/simulados", label: "Simulados" },
-  { href: "/gerador-ia", label: "Gerador IA (PRO)" },
-  { href: "/planos", label: "Planos PRO" },
-  { href: "/admin/importar", label: "Importar Prova (Admin)" },
+  { href: "/gerador-ia", label: "Questões inéditas" },
+  { href: "/planos", label: "Planos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/admin/importar", label: "Admin" },
 ];
 
 export function Navbar() {
@@ -77,21 +75,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         {/* Logo */}
-        <Link href="/" className="flex items-center group">
-          <Image
-            src="/images/logo-questaoprova-v2.jpg"
-            alt="QuestãoProva"
-            width={400}
-            height={110}
-            priority
-            className="h-14 w-auto object-contain transition-opacity group-hover:opacity-85 sm:h-16"
-          />
+        <Link href="/" aria-label="QuestãoProva — página inicial" className="shrink-0">
+          <BrandLogo />
         </Link>
 
         {/* Navegação Desktop */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.filter((item) => {
             if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
             if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);
@@ -105,10 +96,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`relative py-2 text-sm font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-emerald-500 after:transition-opacity ${
                   active
-                    ? "font-semibold text-blue-800"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "text-blue-900 after:opacity-100"
+                    : "text-slate-600 after:opacity-0 hover:text-slate-950"
                 }`}
               >
                 {item.label}
@@ -118,7 +109,7 @@ export function Navbar() {
         </nav>
 
         {/* Ações Desktop */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           {usuario ? (
             <>
               <Link
@@ -130,7 +121,7 @@ export function Navbar() {
                 <span
                   className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
                     usuario.isPro
-                      ? "bg-amber-100 text-amber-900"
+                      ? "bg-emerald-100 text-emerald-800"
                       : "bg-slate-200 text-slate-700"
                   }`}
                 >
@@ -149,7 +140,7 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3.5 text-sm font-extrabold text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
             >
               <LogIn className="h-3.5 w-3.5 text-slate-600" />
               Entrar
@@ -157,11 +148,11 @@ export function Navbar() {
           )}
           {!usuario?.isPro && (
             <Link
-              href="/planos"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-900 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-blue-800"
+              href="/simulados"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0B2D63] px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-800"
             >
-              <Crown className="h-3.5 w-3.5 text-amber-300" />
-              Seja PRO
+              <Crown className="h-4 w-4 text-emerald-300" />
+              Começar grátis
             </Link>
           )}
         </div>
@@ -170,52 +161,50 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden"
-          aria-label="Abrir menu"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 lg:hidden"
+          aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Menu Mobile */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            <Link
-              href="/"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              <BookOpen className="h-4 w-4 text-blue-700" />
-              Simulados Prontos
-            </Link>
-            <Link
-              href="/planos"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              <Crown className="h-4 w-4 text-amber-600" />
-              Planos e Passe Reta Final
-            </Link>
-            {usuario?.isAdmin && (
+        <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col" aria-label="Menu principal">
+            {NAV_LINKS.filter((item) => {
+              if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
+              if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);
+              return true;
+            }).map((item) => (
               <Link
-                href="/admin/importar"
+                key={item.href}
+                href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                className="flex min-h-12 items-center justify-between border-b border-slate-100 text-sm font-extrabold text-slate-800 last:border-0"
               >
-                <UploadCloud className="h-4 w-4 text-slate-600" />
-                Importar Prova PDF (Admin)
+                {item.label}
+                <span className="text-slate-300">›</span>
               </Link>
-            )}
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
-            >
-              <LogIn className="h-4 w-4 text-blue-800" />
-              Entrar / Criar Conta
-            </Link>
-          </div>
+            ))}
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Link
+                href={usuario ? "/minha-conta" : "/login"}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-extrabold text-slate-800"
+              >
+                <LogIn className="h-4 w-4" />
+                {usuario ? "Minha conta" : "Entrar"}
+              </Link>
+              <Link
+                href="/simulados"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-emerald-600 text-sm font-extrabold text-white"
+              >
+                Começar grátis
+              </Link>
+            </div>
+          </nav>
         </div>
       )}
     </header>

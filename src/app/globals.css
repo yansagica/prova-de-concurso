@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
   --border: #e2e8f0;
-  --primary: #1e3a8a;
+  --primary: #0b2d63;
   --primary-foreground: #ffffff;
-  --accent: #2563eb;
-  --success: #059669;
+  --accent: #1557b0;
+  --success: #00a86b;
   --warning: #d97706;
   --danger: #dc2626;
 }
@@ -28,6 +28,10 @@
   --color-primary-foreground: var(--primary-foreground);
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

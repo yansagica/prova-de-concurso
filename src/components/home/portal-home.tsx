@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Search,
   Clock,
@@ -10,24 +9,16 @@ import {
   ArrowRight,
   Users,
   ShieldCheck,
-  Crown,
   BookOpenCheck,
-  Lock,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { LottieIcon } from "@/components/ui/lottie-icon";
-import {
-  LOTTIE_RADAR_ATIVO,
-  LOTTIE_CHECK_APROVACAO,
-} from "@/data/lottie-animations";
 import { Reveal } from "@/components/ui/reveal";
 import {
   SIMULADOS_CATALOGO,
   BANCAS_FILTRO,
   DISCIPLINAS_FILTRO,
 } from "@/data/mock-simulados";
-import { AdSlotPreview } from "@/components/ads/ad-slot-preview";
 
 export function PortalHome() {
   const [busca, setBusca] = useState("");
@@ -97,44 +88,18 @@ export function PortalHome() {
   return (
     <div className="space-y-12 pb-16">
       {/* ─── HERO INTEGRADO (ESTILO EDITORIAL COM PALETA AZUL/ESMERALDA) ─── */}
-      <section className="relative overflow-hidden border-b border-blue-100 bg-gradient-to-br from-[#EEF4FF] via-[#F5F8FF] to-[#E2ECFF]">
-        {/* Aura suave de fundo */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-300/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-emerald-200/20 blur-3xl"
-        />
+      <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
 
-        {/* Pontinhos decorativos discretos (canto esquerdo) */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute left-6 top-10 hidden h-16 w-16 text-amber-500/40 xl:block"
-          viewBox="0 0 64 64"
-          fill="currentColor"
-        >
-          <circle cx="8" cy="12" r="2.5" />
-          <circle cx="24" cy="8" r="2.5" />
-          <circle cx="40" cy="16" r="2.5" />
-          <circle cx="14" cy="28" r="2.5" />
-          <circle cx="30" cy="32" r="2.5" />
-          <circle cx="46" cy="36" r="2.5" />
-          <circle cx="10" cy="46" r="2.5" />
-          <circle cx="26" cy="50" r="2.5" />
-        </svg>
-
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-3xl">
             {/* Texto e Busca */}
-            <Reveal immediate yOffset={10} className="space-y-6 py-10 lg:col-span-6 lg:py-14">
+            <Reveal immediate yOffset={10} className="space-y-6 py-12 lg:py-16">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/85 px-3.5 py-1 text-xs font-bold text-blue-900 shadow-2xs backdrop-blur-xs">
-                <LottieIcon animationData={LOTTIE_RADAR_ATIVO} className="h-4 w-4" />
-                Sem cadastro para começar • Direto ao ponto
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Catálogo de simulados
               </div>
 
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px] lg:leading-[1.18]">
+              <h1 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl">
                 Simulados de concursos com{" "}
                 <span className="relative inline-block text-blue-800">
                   gabarito comentado
@@ -188,7 +153,7 @@ export function PortalHome() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  15 questões grátis todo dia
+                  10 questões grátis todo dia
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-blue-700" />
@@ -200,49 +165,14 @@ export function PortalHome() {
                 </span>
               </div>
             </Reveal>
-
-            {/* Lado Direito: Foto Mesclada ao Fundo */}
-            <Reveal
-              immediate
-              delay={100}
-              yOffset={10}
-              className="relative flex min-h-[260px] items-stretch sm:min-h-[320px] lg:col-span-6 lg:min-h-[420px]"
-            >
-              {/* Foto mesclada suavemente na direita do Hero */}
-              <div
-                className="relative h-full w-full overflow-hidden"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.35) 100%)",
-                  maskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 26%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.35) 100%)",
-                }}
-              >
-                <Image
-                  src="/images/hero-estudante.jpg"
-                  alt="Concurseira focada resolvendo simulado com caneta azul e notebook"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ─── SLOT ADSENSE HORIZONTAL ─── */}
-      <Reveal delay={40} className="mx-auto max-w-6xl px-4 sm:px-6">
-        <AdSlotPreview
-          format="horizontal"
-          label="Anúncio exibido entre o topo e o catálogo de simulados"
-        />
-      </Reveal>
 
       {/* ─── PROVAS OFICIAIS PUBLICADAS NO SUPABASE ─── */}
       {provasPublicadas.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -286,7 +216,7 @@ export function PortalHome() {
 
       {/* ─── CARROSSEL DE BANCAS + CATÁLOGO DE SIMULADOS ─── */}
       <Reveal delay={60}>
-      <section id="bancas" className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+      <section id="bancas" className="mx-auto max-w-7xl space-y-6 px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
@@ -482,216 +412,19 @@ export function PortalHome() {
       </section>
       </Reveal>
 
-      {/* ─── BANNER INTEGRADO CELULAR / MOBILIDADE (ESTILO EDULE) ─── */}
-      <Reveal delay={60}>
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-[#EEF4FF] via-[#F4F8FF] to-[#E4EEFF]">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-            <div className="relative z-10 space-y-4 p-7 sm:p-10 lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800 shadow-2xs">
-                Estude em qualquer lugar
-              </span>
-              <h2 className="text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
-                Resolva 15 questões grátis por dia no{" "}
-                <span className="text-blue-800">celular ou computador</span>
-              </h2>
-              <p className="max-w-lg text-sm leading-relaxed text-slate-600">
-                No intervalo do trabalho, no transporte ou na biblioteca. Interface leve e
-                cronometrada, feita para você ganhar ritmo de prova sem baixar nada.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link
-                  href={`/simulado/${SIMULADOS_CATALOGO[0].slug}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-blue-900/15 transition hover:bg-blue-800"
-                >
-                  Começar Agora Grátis
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                {/* Seta decorativa sutil */}
-                <svg
-                  aria-hidden="true"
-                  className="hidden h-7 w-16 text-emerald-600/70 sm:block"
-                  viewBox="0 0 80 28"
-                  fill="none"
-                >
-                  <path
-                    d="M4 20C28 8 52 8 74 14"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M67 9L75 14L68 19"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* Foto mesclada suavemente na direita do banner */}
-            <div className="relative h-64 w-full sm:h-72 lg:col-span-5 lg:h-full lg:min-h-[300px]">
-              <div
-                className="relative h-full w-full"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.3) 100%)",
-                  maskImage:
-                    "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,1) 65%, rgba(0,0,0,0.3) 100%)",
-                }}
-              >
-                <Image
-                  src="/images/estudo-celular.webp"
-                  alt="Estudante resolvendo questões de concurso pelo celular na biblioteca"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid items-center gap-8 rounded-2xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-[-0.035em]">Quer treinar sem limite diário?</h2>
+            <p className="mt-3 max-w-2xl leading-7 text-blue-100">
+              O PRO libera questões ilimitadas, comentários completos e revisão automática dos erros a partir de R$ 19,90/mês.
+            </p>
           </div>
+          <Link href="/planos" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-400">
+            Ver planos <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
-      </Reveal>
-
-      {/* ─── DIFERENCIAL & PREVIEW DO GABARITO COMENTADO (ANTES DO RODAPÉ) ─── */}
-      <Reveal delay={60}>
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Lado Esquerdo: Proposta de Valor Limpa para o Concurseiro */}
-            <div className="flex flex-col justify-center space-y-5 p-7 sm:p-10 lg:col-span-6">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px] sm:leading-[1.2]">
-                Entenda cada erro da banca e suba sua nota na próxima prova.
-              </h2>
-
-              <p className="text-sm leading-relaxed text-slate-600">
-                Comece grátis sem burocracia. Quando quiser acelerar a revisão, desbloqueie
-                os comentários detalhados e treine apenas as questões que você errou.
-              </p>
-
-              <div className="space-y-3 pt-1">
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <div className="text-xs leading-relaxed text-slate-700">
-                    <strong className="text-slate-900">Plano Grátis (c/ anúncios):</strong>{" "}
-                    15 questões por dia, cartão de respostas e gabarito oficial (A–E).
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-[#EEF4FF]/70 p-3.5">
-                  <Crown className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-                  <div className="text-xs leading-relaxed text-slate-700">
-                    <strong className="text-slate-900">
-                      PRO (R$ 179/ano ou R$ 19,90/mês):
-                    </strong>{" "}
-                    Explicação alternativa por alternativa, Caderno de Erros automático e
-                    zero anúncios.
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href="/planos"
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-blue-800"
-                >
-                  Conhecer Planos
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href={`/simulado/${SIMULADOS_CATALOGO[0].slug}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 transition hover:bg-slate-50"
-                >
-                  Testar Grátis
-                </Link>
-              </div>
-            </div>
-
-            {/* Lado Direito: Preview Realista da Correção PRO + Imagem Mesclada */}
-            <div className="relative flex flex-col justify-center gap-4 border-t border-slate-100 bg-gradient-to-br from-[#F4F8FF] via-[#EEF4FF] to-[#E3ECFF] p-6 sm:p-10 lg:col-span-6 lg:border-l lg:border-t-0">
-              {/* Mini painel de desempenho com foto suave integrada */}
-              <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/95 p-4 shadow-sm">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 right-0 w-40 opacity-35"
-                  style={{
-                    WebkitMaskImage:
-                      "linear-gradient(to left, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%)",
-                    maskImage:
-                      "linear-gradient(to left, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%)",
-                  }}
-                >
-                  <Image
-                    src="/images/gabarito-mesa.webp"
-                    alt=""
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative z-10 flex items-center gap-3.5 pr-20">
-                  <LottieIcon
-                    animationData={LOTTIE_CHECK_APROVACAO}
-                    className="h-10 w-10 shrink-0"
-                  />
-                  <div className="flex-1 space-y-1.5">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
-                      Raio-X Pós-Simulado
-                    </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-black text-slate-900">75%</span>
-                      <span className="text-xs font-semibold text-emerald-700">
-                        em Português FGV
-                      </span>
-                    </div>
-                    <div className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full w-3/4 rounded-full bg-emerald-500" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card de Comentário Bloqueado */}
-              <div className="rounded-2xl border border-white/80 bg-white p-5 shadow-md">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
-                    Você marcou B • Gabarito: D
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-slate-400">
-                    FGV • 2025
-                  </span>
-                </div>
-                <p className="mt-3 text-xs font-bold text-slate-800">
-                  Comentário do Professor (Alternativa por Alternativa):
-                </p>
-                <div className="relative mt-2 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-3.5">
-                  <p className="select-none text-xs leading-relaxed text-slate-500 blur-[3.5px]">
-                    O verbo haver no sentido de existir é impessoal e deve permanecer na
-                    terceira pessoa do singular mesmo em locuções verbais. Na alternativa B,
-                    o erro clássico da banca está na concordância...
-                  </p>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/75 p-3 text-center backdrop-blur-[1px]">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
-                      <Lock className="h-4 w-4 text-amber-600" />
-                      Desbloquear comentário + Caderno de Erros
-                    </div>
-                    <Link
-                      href="/planos"
-                      className="mt-2 rounded-lg bg-amber-500 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-amber-600"
-                    >
-                      Liberar a partir de R$ 14,92/mês (anual)
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      </Reveal>
     </div>
   );
 }
