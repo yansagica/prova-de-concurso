@@ -63,7 +63,7 @@ export function LandingHome() {
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Para quem estuda e sente que a nota não acompanha
             </span>
-            <h1 className="mt-7 text-5xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl xl:text-[72px]">
+            <h1 className="mt-7 text-4xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl xl:text-[72px]">
               Você estuda.
               <span className="block text-blue-800">A nota não sobe?</span>
             </h1>
@@ -90,11 +90,14 @@ export function LandingHome() {
                 <ArrowRight className="hidden h-5 w-5 shrink-0 text-emerald-600 transition-transform duration-300 group-hover:translate-x-1 min-[420px]:block" />
               </Link>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
+            <ul className="mt-7 grid grid-cols-1 gap-2 text-sm font-bold text-slate-600 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
               {["15 questões grátis por dia", "Sem cartão para começar", "Gabarito oficial da banca"].map(
                 (item) => (
-                  <li key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-600" />
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/75 px-3.5 py-2 sm:border-0 sm:bg-transparent sm:p-0"
+                  >
+                    <Check className="h-4 w-4 shrink-0 text-emerald-600" />
                     {item}
                   </li>
                 )
@@ -205,7 +208,7 @@ export function LandingHome() {
               </p>
               <Link
                 href="/simulados"
-                className="group mt-8 inline-flex h-13 items-center gap-2.5 whitespace-nowrap rounded-2xl bg-[linear-gradient(135deg,#123A7A_0%,#0B2D63_60%,#08224D_100%)] px-7 text-sm font-extrabold text-white shadow-[0_16px_35px_rgba(11,45,99,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-blue-950/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(11,45,99,0.34),inset_0_1px_0_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/25 active:translate-y-0"
+                className="group mt-7 inline-flex h-13 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[linear-gradient(135deg,#123A7A_0%,#0B2D63_60%,#08224D_100%)] px-7 text-sm font-extrabold text-white shadow-[0_16px_35px_rgba(11,45,99,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-blue-950/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(11,45,99,0.34),inset_0_1px_0_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/25 active:translate-y-0 sm:mt-8 sm:w-auto"
               >
                 Começar meu treino de hoje <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>

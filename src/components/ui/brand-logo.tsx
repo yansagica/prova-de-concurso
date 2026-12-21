@@ -9,15 +9,15 @@ export function BrandLogo({
 }) {
   return (
     <span
-      className={`relative block aspect-[3.05] h-11 overflow-hidden sm:h-12 ${inverse ? "rounded-2xl bg-white" : ""} ${className}`}
+      className={`relative block aspect-[3.05] h-12 overflow-hidden sm:h-16 lg:h-[72px] ${inverse ? "rounded-2xl bg-white" : ""} ${className}`}
     >
       <Image
         src="/images/logo-questaoprova-v2.jpg"
         alt="QuestãoProva"
         fill
         priority
-        sizes="180px"
-        className="scale-[1.25] object-cover object-[50%_48%]"
+        sizes="240px"
+        className="object-contain object-left"
       />
     </span>
   );
