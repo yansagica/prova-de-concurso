@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { StudyAnimation } from "@/components/login/study-animation";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -84,10 +83,7 @@ export default function LoginPage() {
 
   return (
     <div className="bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)] px-4 py-8 sm:px-6 sm:py-14">
-      <div
-        key={aba}
-        className="relative mx-auto grid max-w-5xl animate-[pageTurn_0.85s_cubic-bezier(0.22,1,0.36,1)] grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12"
-      >
+      <div className="animate-page-turn relative mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12">
 
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0B2D63] text-white lg:col-span-5 lg:flex">
           <div className="relative h-72 w-full shrink-0">
@@ -100,7 +96,6 @@ export default function LoginPage() {
               className="object-cover object-top"
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2D63] to-transparent" />
-            <StudyAnimation />
           </div>
           <div className="flex flex-1 flex-col justify-between p-9">
           <div>
@@ -118,9 +113,6 @@ export default function LoginPage() {
 
         {/* Coluna Direita: Formulário Compacto */}
         <div className="p-5 sm:p-8 lg:col-span-7">
-          <div className="mb-1 flex justify-center lg:hidden">
-            <StudyAnimation className="relative scale-[0.72]" />
-          </div>
           {/* Logo + Tabs responsivos */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
 <BrandLogo />
