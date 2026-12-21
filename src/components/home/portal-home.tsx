@@ -423,25 +423,26 @@ export function PortalHome() {
       </section>
       </Reveal>
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid items-center gap-8 rounded-2xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid items-center gap-8 rounded-2xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="text-3xl font-extrabold tracking-[-0.035em]">Quer treinar sem limite diário?</h2>
             <p className="mt-3 max-w-2xl leading-7 text-blue-100">
               O PRO libera questões ilimitadas, comentários completos e revisão automática dos erros a partir de R$ 19,90/mês.
             </p>
+            <Link href="/planos" className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-400 sm:w-auto">
+              Ver planos <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image src="/images/estudo-celular.webp" alt="Estudante resolvendo questões pelo celular" fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" />
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image src="/images/gabarito-mesa.webp" alt="Material de estudo e gabarito sobre a mesa" fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" />
-            </div>
+          <div className="relative aspect-[16/9] w-full">
+            <Image
+              src="/images/simulados-cta.png"
+              alt="Ambiente de simulados e gráficos de evolução no QuestãoProva"
+              fill
+              sizes="(max-width: 1024px) 100vw, 680px"
+              className="object-contain scale-110"
+            />
           </div>
-          <Link href="/planos" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-400">
-            Ver planos <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </div>
