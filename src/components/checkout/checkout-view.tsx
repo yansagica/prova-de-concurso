@@ -749,6 +749,13 @@ export function CheckoutView({
                     <span className="block text-xs font-semibold text-blue-200">
                       {plano.periodo}
                     </span>
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200">
+                      {plano.metodo === "cartao_recorrente" ? (
+                        <><CreditCard className="h-3.5 w-3.5" /> Cartão de crédito recorrente</>
+                      ) : (
+                        <><QrCode className="h-3.5 w-3.5" /> Pix · pagamento único</>
+                      )}
+                    </span>
                   </div>
                 </div>
                 {plano.equivalenteMensal && (
