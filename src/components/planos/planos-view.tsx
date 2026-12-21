@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 import { ArrowRight, Check, ChevronDown, CreditCard, Crown, QrCode, ShieldCheck, Sparkles, Timer, X } from "lucide-react";
 
 type Ciclo = "mensal" | "semestral" | "anual";
@@ -67,14 +69,34 @@ function ValorComparativo({ valor }: { valor: string | boolean }) {
 }
 
 export function PlanosView() {
+  const router = useRouter();
   const [ciclo, setCiclo] = useState<Ciclo>("anual");
   const [feedback, setFeedback] = useState<string | null>(null);
   const pro = PRO[ciclo];
 
+  async function irParaCheckout(planoDestino: string) {
+    const checkoutUrl = `/checkout?plano=${planoDestino}`;
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      router.push(`/login?next=${encodeURIComponent(checkoutUrl)}`);
+      return;
+    }
+
+    router.push(checkoutUrl);
+  }
+
+  function handleAssinarPro() {
+    return irParaCheckout(`pro-${ciclo}`);
+  }
+
   return (
     <div className="bg-white text-slate-950">
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_85%_0%,rgba(0,201,133,0.28),transparent_34%),linear-gradient(135deg,#061D42_0%,#0B2D63_58%,#0D3674_100%)] text-white">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-24">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-16">
           <div className="text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
               <Sparkles className="h-4 w-4" /> Planos transparentes, sem fidelidade
@@ -86,28 +108,7 @@ export function PlanosView() {
               15 questões por dia para manter o ritmo. Quando o limite travar
               seu treino, o PRO libera tudo por menos que uma taxa de inscrição.
             </p>
-            <div className="mt-9 flex w-full max-w-md rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur sm:inline-flex sm:w-auto" role="tablist" aria-label="Período do plano PRO">
-              {(Object.keys(PRO) as Ciclo[]).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={ciclo === item}
-                  onClick={() => setCiclo(item)}
-                  className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-2 text-sm font-extrabold capitalize transition sm:flex-none sm:flex-row sm:gap-0 sm:px-6 sm:py-2.5 ${
-                    ciclo === item ? "bg-emerald-500 text-white shadow-[0_10px_28px_rgba(0,201,133,0.4)]" : "text-blue-100 hover:text-white"
-                  }`}
-                >
-                  {item}
-                  {item === "anual" && <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] sm:ml-2">-25%</span>}
-                  {item === "semestral" && <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] sm:ml-2">-17%</span>}
-                </button>
-              ))}
-            </div>
-            <p className="mt-4 text-base font-extrabold text-white" aria-live="polite">
-              PRO {ciclo}: {pro.preco} <span className="font-semibold text-blue-200">{pro.periodo}</span>
-            </p>
-            <p className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-blue-200 lg:justify-start">
+            <p className="mt-8 flex items-center justify-center gap-2 text-sm font-semibold text-blue-200 lg:justify-start">
               <ShieldCheck className="h-5 w-5 text-emerald-300" />
               Sem cartão para começar · cancele o mensal quando quiser
             </p>
@@ -140,6 +141,40 @@ export function PlanosView() {
             {feedback}
           </div>
         )}
+        <div className="mb-10 flex flex-col items-center text-center">
+          <div className="flex w-full max-w-md rounded-full border border-slate-200 bg-slate-100 p-1.5 sm:inline-flex sm:w-auto" role="tablist" aria-label="Período do plano PRO">
+            {(Object.keys(PRO) as Ciclo[]).map((item) => (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={ciclo === item}
+                onClick={() => setCiclo(item)}
+                className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-2 text-sm font-extrabold capitalize transition sm:flex-none sm:flex-row sm:gap-0 sm:px-6 sm:py-2.5 ${
+                  ciclo === item
+                    ? "bg-emerald-600 text-white shadow-[0_8px_22px_rgba(5,150,105,0.28)]"
+                    : "text-slate-600 hover:text-slate-950"
+                }`}
+              >
+                {item}
+                {item === "anual" && (
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] sm:ml-2 ${ciclo === item ? "bg-white/20 text-white" : "bg-emerald-100 text-emerald-800"}`}>
+                    -25%
+                  </span>
+                )}
+                {item === "semestral" && (
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] sm:ml-2 ${ciclo === item ? "bg-white/20 text-white" : "bg-emerald-100 text-emerald-800"}`}>
+                    -17%
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-sm font-bold text-slate-700" aria-live="polite">
+            PRO {ciclo}: <span className="text-slate-950">{pro.preco}</span>{" "}
+            <span className="font-semibold text-slate-500">{pro.periodo}</span>
+          </p>
+        </div>
         <div className="grid items-stretch gap-5 lg:grid-cols-3">
           <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_18px_50px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.1)]">
             <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-500">Grátis</p>
@@ -155,7 +190,10 @@ export function PlanosView() {
             </Link>
           </article>
 
-          <article className="relative flex flex-col overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_90%_0%,rgba(0,201,133,0.34),transparent_38%),linear-gradient(150deg,#0D3674,#061D42)] p-8 text-white shadow-[0_36px_90px_rgba(11,45,99,0.34)] ring-1 ring-emerald-300/30 transition hover:-translate-y-1 lg:-my-4 lg:py-12">
+          <article
+            key={ciclo}
+            className="relative flex animate-[planCardSwitch_0.6s_cubic-bezier(0.22,1,0.36,1)] flex-col overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_90%_0%,rgba(0,201,133,0.34),transparent_38%),linear-gradient(150deg,#0D3674,#061D42)] p-8 text-white shadow-[0_36px_90px_rgba(11,45,99,0.34)] ring-1 ring-emerald-300/30 transition hover:-translate-y-1 lg:-my-4 lg:py-12"
+          >
             <span className="absolute right-6 top-6 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
               Recomendado
             </span>
@@ -170,7 +208,7 @@ export function PlanosView() {
             </ul>
             <button
               type="button"
-              onClick={() => setFeedback(`Checkout do PRO ${ciclo} (${pro.preco} ${pro.periodo}) pronto para conectar ao Mercado Pago.`)}
+              onClick={handleAssinarPro}
               className="group mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#00C985,#047857)] text-base font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38)] transition hover:-translate-y-0.5"
             >
               {ciclo === "mensal" ? <CreditCard className="h-4 w-4" /> : <QrCode className="h-4 w-4" />}
@@ -189,7 +227,7 @@ export function PlanosView() {
             </ul>
             <button
               type="button"
-              onClick={() => setFeedback("Checkout do Passe Reta Final (R$ 44,90 no Pix) pronto para conectar ao Mercado Pago.")}
+              onClick={() => irParaCheckout("reta-final")}
               className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-slate-950 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-blue-900"
             >
               <QrCode className="h-4 w-4" /> Comprar passe

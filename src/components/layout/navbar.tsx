@@ -85,6 +85,7 @@ export function Navbar() {
         {/* Navegação Desktop */}
         <nav className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.filter((item) => {
+            if (item.href === "/") return !usuario;
             if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
             if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);
             return true;
@@ -174,6 +175,7 @@ export function Navbar() {
         <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
           <nav className="mx-auto flex max-w-[1440px] flex-col" aria-label="Menu principal">
             {NAV_LINKS.filter((item) => {
+              if (item.href === "/") return !usuario;
               if (item.href === "/gerador-ia") return Boolean(usuario?.isPro);
               if (item.href === "/admin/importar") return Boolean(usuario?.isAdmin);
               return true;

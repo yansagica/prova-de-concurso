@@ -68,8 +68,8 @@ export function LandingHome() {
               <span className="block text-blue-800">A nota não sobe?</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Talvez o problema não seja falta de esforço. É continuar caindo
-              nas mesmas pegadinhas sem perceber. Treine com questões oficiais,
+              Talvez o problema não seja falta de esforço. É continuar repetindo
+              os mesmos erros sem perceber. Treine com questões oficiais,
               confira o gabarito da banca e descubra onde sua nota está vazando.
             </p>
             <div className="mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3">
@@ -149,7 +149,7 @@ export function LandingHome() {
             </h2>
           </div>
           <p className="max-w-xl text-base leading-7 text-slate-600">
-            Uma pegadinha aqui, um assunto esquecido ali, uma questão que você
+            Um detalhe da banca aqui, um assunto esquecido ali, uma questão que você
             “quase acertou”. No fim, são esses pontos que separam quem entra de
             quem fica na lista de espera.
           </p>
@@ -247,7 +247,7 @@ export function LandingHome() {
               <ShieldCheck className="h-4 w-4" /> Menos que uma taxa de inscrição
             </p>
             <h2 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-              Quantos pontos você ainda vai entregar para a mesma pegadinha?
+              Sua próxima prova não precisa repetir o mesmo resultado.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-blue-100">
               Comece grátis e descubra seu nível real. No PRO, treine sem

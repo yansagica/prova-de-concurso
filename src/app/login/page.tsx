@@ -49,7 +49,13 @@ export default function LoginPage() {
               : error.message
           );
         }
-        router.push("/minha-conta");
+        const nextParam =
+          typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search).get("next")
+            : null;
+        const destino =
+          nextParam && nextParam.startsWith("/") ? nextParam : "/minha-conta";
+        router.push(destino);
         router.refresh();
       } else {
         const { data, error } = await supabase.auth.signUp({
@@ -64,7 +70,13 @@ export default function LoginPage() {
         if (error) throw error;
 
         if (data.session) {
-          router.push("/minha-conta");
+          const nextParam =
+            typeof window !== "undefined"
+              ? new URLSearchParams(window.location.search).get("next")
+              : null;
+          const destino =
+            nextParam && nextParam.startsWith("/") ? nextParam : "/minha-conta";
+          router.push(destino);
           router.refresh();
         } else {
           setAvisoDemo(

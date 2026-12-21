@@ -187,3 +187,14 @@ body {
     animation: none;
   }
 }
+
+@keyframes planCardSwitch {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-18deg) scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
