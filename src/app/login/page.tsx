@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import {
   Mail,
   Lock,
@@ -17,8 +18,11 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/ui/brand-logo";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextRaw = searchParams.get("next");
+  const destino = nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw : "/minha-conta";
   const [aba, setAba] = useState<"login" | "cadastro">("login");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -49,12 +53,6 @@ export default function LoginPage() {
               : error.message
           );
         }
-        const nextParam =
-          typeof window !== "undefined"
-            ? new URLSearchParams(window.location.search).get("next")
-            : null;
-        const destino =
-          nextParam && nextParam.startsWith("/") ? nextParam : "/minha-conta";
         router.push(destino);
         router.refresh();
       } else {
@@ -70,12 +68,6 @@ export default function LoginPage() {
         if (error) throw error;
 
         if (data.session) {
-          const nextParam =
-            typeof window !== "undefined"
-              ? new URLSearchParams(window.location.search).get("next")
-              : null;
-          const destino =
-            nextParam && nextParam.startsWith("/") ? nextParam : "/minha-conta";
           router.push(destino);
           router.refresh();
         } else {
@@ -332,5 +324,13 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }
