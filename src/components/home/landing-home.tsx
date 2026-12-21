@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,7 +7,6 @@ import {
   BarChart3,
   BookOpenCheck,
   Check,
-  Clock3,
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
@@ -48,9 +46,6 @@ const STATS = [
 ];
 
 export function LandingHome() {
-  const [resposta, setResposta] = useState<"C" | "E" | null>(null);
-  const acertou = resposta === "C";
-
   return (
     <div className="bg-white text-slate-950">
       <section className="relative overflow-hidden border-b border-blue-100 bg-[linear-gradient(120deg,#EAF1FF_0%,#F8FBFF_52%,#E9F8F0_100%)]">
@@ -115,63 +110,6 @@ export function LandingHome() {
               />
             </div>
 
-            <div className="relative z-10 mx-4 -mt-16 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_28px_70px_rgba(11,45,99,0.20)] sm:mx-10 lg:absolute lg:-bottom-10 lg:left-[-28px] lg:mx-0 lg:mt-0 lg:w-[78%]">
-              <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700">
-                  Teste agora
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tabular-nums text-blue-900">
-                  <Clock3 className="h-4 w-4" /> 01:58
-                </span>
-              </div>
-              <div className="p-5 sm:p-6">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
-                  Cebraspe · Direito Administrativo
-                </p>
-                <p className="mt-2 text-base font-bold leading-6 sm:text-lg sm:leading-7">
-                  A publicidade dos atos administrativos é requisito de eficácia,
-                  e não de validade do ato.
-                </p>
-                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                  {(["C", "E"] as const).map((letra) => {
-                    const selecionada = resposta === letra;
-                    const correta = letra === "C";
-                    return (
-                      <button
-                        key={letra}
-                        type="button"
-                        onClick={() => setResposta(letra)}
-                        aria-pressed={selecionada}
-                        className={`flex items-center gap-3 rounded-xl border p-3 text-left text-sm font-extrabold transition ${
-                          resposta && correta
-                            ? "border-emerald-500 bg-emerald-50 text-emerald-950"
-                            : selecionada
-                              ? "border-rose-500 bg-rose-50 text-rose-950"
-                              : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/50"
-                        }`}
-                      >
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-900">
-                          {letra}
-                        </span>
-                        {letra === "C" ? "Certo" : "Errado"}
-                      </button>
-                    );
-                  })}
-                </div>
-                {resposta && (
-                  <p
-                    className={`mt-4 rounded-xl p-3.5 text-sm leading-6 ${
-                      acertou ? "bg-emerald-50 text-emerald-950" : "bg-rose-50 text-rose-950"
-                    }`}
-                    role="status"
-                  >
-                    <strong>{acertou ? "Você acertou. " : "Quase lá. "}</strong>
-                    A publicidade condiciona a eficácia; a validade depende de
-                    competência, finalidade, forma, motivo e objeto.
-                  </p>
-                )}
-              </div>
-            </div>
           </div>
         </div>
       </section>
