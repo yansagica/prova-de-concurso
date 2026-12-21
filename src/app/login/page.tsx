@@ -49,7 +49,7 @@ export default function LoginPage() {
               : error.message
           );
         }
-        router.push("/");
+        router.push("/minha-conta");
         router.refresh();
       } else {
         const { data, error } = await supabase.auth.signUp({
@@ -64,7 +64,7 @@ export default function LoginPage() {
         if (error) throw error;
 
         if (data.session) {
-          router.push("/");
+          router.push("/minha-conta");
           router.refresh();
         } else {
           setAvisoDemo(

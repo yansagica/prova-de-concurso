@@ -114,6 +114,11 @@ export default function MinhaContaPage() {
                 Admin
               </span>
             )}
+            {perfil.is_admin && (
+              <Link href="/admin/importar" className="rounded-full bg-blue-900 px-3 py-1 text-[11px] font-extrabold text-white hover:bg-blue-800">
+                Abrir área admin
+              </Link>
+            )}
           </div>
           <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
             Olá, {nomeExibicao}
