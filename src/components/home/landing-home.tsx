@@ -77,15 +77,17 @@ export function LandingHome() {
                 href="/simulados"
                 className="group relative inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00B978_0%,#009E67_55%,#047857_100%)] px-3 text-[13px] min-[420px]:text-sm sm:px-7 sm:text-base xl:px-8 font-extrabold text-white shadow-[0_16px_35px_rgba(0,158,103,0.32),inset_0_1px_0_rgba(255,255,255,0.35)] ring-1 ring-emerald-700/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(0,158,103,0.38),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 active:translate-y-0"
               >
-                Testar meu nível grátis
-                <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="min-[420px]:hidden">Testar grátis</span>
+                <span className="hidden min-[420px]:inline">Testar meu nível grátis</span>
+                <ArrowRight className="hidden h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 min-[420px]:block" />
               </Link>
               <Link
                 href="/planos"
                 className="group inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-blue-200/90 bg-white/85 px-3 text-[13px] min-[420px]:text-sm sm:px-7 sm:text-base xl:px-8 font-extrabold text-[#0B2D63] shadow-[0_10px_30px_rgba(11,45,99,0.10)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-[0_18px_40px_rgba(11,45,99,0.16)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/20 active:translate-y-0"
               >
-                Parar de repetir erros
-                <ArrowRight className="h-5 w-5 shrink-0 text-emerald-600 transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="min-[420px]:hidden">Parar de errar</span>
+                <span className="hidden min-[420px]:inline">Parar de repetir erros</span>
+                <ArrowRight className="hidden h-5 w-5 shrink-0 text-emerald-600 transition-transform duration-300 group-hover:translate-x-1 min-[420px]:block" />
               </Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
