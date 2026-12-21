@@ -137,25 +137,25 @@ export function LandingHome() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-emerald-700">
               A dor que ninguém vê no seu boletim
             </p>
-            <h2 className="mt-3 max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
+            <h2 className="mt-2 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-4xl">
               Você não perde a vaga por tudo. Perde por poucos pontos.
             </h2>
           </div>
-          <p className="max-w-xl text-lg leading-8 text-slate-600">
+          <p className="max-w-xl text-base leading-7 text-slate-600">
             Uma pegadinha aqui, um assunto esquecido ali, uma questão que você
             “quase acertou”. No fim, são esses pontos que separam quem entra de
             quem fica na lista de espera.
           </p>
         </div>
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[1.05fr_.95fr]">
-          <div className="relative min-h-[360px] overflow-hidden rounded-[28px] border border-slate-200 bg-blue-50 shadow-sm">
+        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="relative min-h-[240px] lg:min-h-[300px] overflow-hidden rounded-[28px] border border-slate-200 bg-blue-50 shadow-sm">
             <Image
               src="/images/home-diferenciais.jpg"
               alt="Painel de desempenho e revisão de erros do QuestãoProva"
@@ -164,25 +164,25 @@ export function LandingHome() {
               className="object-cover"
             />
           </div>
-          <div className="grid gap-4">
+          <div className="grid gap-3">
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
                 <article
                   key={feature.title}
-                  className="flex gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(11,45,99,0.10)] sm:p-7"
+                  className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(11,45,99,0.10)] sm:p-5"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-800">
-                    <Icon className="h-6 w-6" />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800">
+                    <Icon className="h-5 w-5" />
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="text-xl font-extrabold tracking-tight">{feature.title}</h3>
+                      <h3 className="text-lg font-extrabold tracking-tight">{feature.title}</h3>
                       <span className="rounded-full bg-[#0B2D63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-emerald-300">
                         PRO
                       </span>
                     </div>
-                    <p className="mt-2 leading-7 text-slate-600">{feature.description}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">{feature.description}</p>
                   </div>
                 </article>
               );
