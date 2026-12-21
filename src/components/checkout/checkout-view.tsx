@@ -362,10 +362,10 @@ export function CheckoutView({
   }
 
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-[linear-gradient(180deg,#F4F8FF_0%,#FFFFFF_45%,#F8FAFC_100%)] py-8 sm:py-12">
+    <div className="min-h-[calc(100vh-72px)] bg-[linear-gradient(180deg,#F4F8FF_0%,#FFFFFF_45%,#F8FAFC_100%)] py-6 sm:py-8">
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         {/* Topo */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Link
               href="/planos"
@@ -374,7 +374,7 @@ export function CheckoutView({
               <ArrowLeft className="h-4 w-4" />
               Voltar para planos
             </Link>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-slate-950 sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.04em] text-slate-950 sm:text-3xl">
               Finalize seu acesso
             </h1>
           </div>
@@ -385,11 +385,11 @@ export function CheckoutView({
         </div>
 
         {/* Grid principal: Pagamento (esquerda) + Resumo (direita) */}
-        <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Coluna Esquerda: Dados + Pagamento */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Dados da conta */}
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-8">
+            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-extrabold text-slate-950">
                   Passo 1 de 2 · Seus dados
@@ -399,7 +399,7 @@ export function CheckoutView({
                 </span>
               </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
                     Nome completo
@@ -409,7 +409,7 @@ export function CheckoutView({
                     value={nomeCompleto}
                     onChange={(e) => setNomeCompleto(e.target.value)}
                     placeholder="Seu nome completo"
-                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                   />
                 </div>
                 <div className="flex items-end pb-1">
@@ -427,14 +427,14 @@ export function CheckoutView({
                     value={cpf}
                     onChange={(e) => setCpf(formatarCpf(e.target.value))}
                     placeholder="000.000.000-00"
-                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                   />
                 </div>
               </div>
             </section>
 
             {/* Pagamento */}
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-8">
+            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-extrabold text-slate-950">
                   Passo 2 de 2 · Pagamento
@@ -635,7 +635,7 @@ export function CheckoutView({
                             setNumeroCartao(formatarCartao(e.target.value))
                           }
                           placeholder="0000 0000 0000 0000"
-                          className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                          className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                         />
                       </div>
 
@@ -648,7 +648,7 @@ export function CheckoutView({
                           value={titularCartao}
                           onChange={(e) => setTitularCartao(e.target.value)}
                           placeholder="COMO ESTÁ NO CARTÃO"
-                          className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold uppercase text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                          className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold uppercase text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                         />
                       </div>
 
@@ -667,7 +667,7 @@ export function CheckoutView({
                               )
                             }
                             placeholder="MM/AA"
-                            className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                           />
                         </div>
                         <div>
@@ -683,7 +683,7 @@ export function CheckoutView({
                               setCvvCartao(e.target.value.replace(/\D/g, ""))
                             }
                             placeholder="123"
-                            className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                           />
                         </div>
                       </div>
@@ -716,7 +716,7 @@ export function CheckoutView({
           <aside className="lg:sticky lg:top-24">
             <div
               key={plano.id}
-              className="animate-[planCardSwitch_0.5s_cubic-bezier(0.22,1,0.36,1)] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_90%_0%,rgba(0,201,133,0.30),transparent_40%),linear-gradient(155deg,#0D3674,#061D42)] p-7 text-white shadow-[0_30px_80px_rgba(11,45,99,0.26)] ring-1 ring-emerald-300/25 sm:p-8"
+              className="animate-[planCardSwitch_0.5s_cubic-bezier(0.22,1,0.36,1)] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_90%_0%,rgba(0,201,133,0.30),transparent_40%),linear-gradient(155deg,#0D3674,#061D42)] p-6 text-white shadow-[0_30px_80px_rgba(11,45,99,0.26)] ring-1 ring-emerald-300/25"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
@@ -737,11 +737,11 @@ export function CheckoutView({
                 {plano.subtitulo}
               </p>
 
-              <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+              <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm font-bold text-blue-100">Total</span>
                   <div className="text-right">
-                    <strong className="text-4xl font-extrabold tracking-tight text-white">
+                    <strong className="text-3xl font-extrabold tracking-tight text-white">
                       {plano.precoFormatado}
                     </strong>
                     <span className="block text-xs font-semibold text-blue-200">
@@ -757,7 +757,7 @@ export function CheckoutView({
                 )}
               </div>
 
-              <ul className="mt-6 space-y-3 text-sm font-semibold text-blue-50">
+              <ul className="mt-5 space-y-2.5 text-sm font-semibold text-blue-50">
                 {plano.beneficios.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
@@ -791,10 +791,13 @@ export function CheckoutView({
               </div>
 
               <div className="mt-7 space-y-2.5 border-t border-white/15 pt-5 text-xs font-semibold text-blue-200">
-                <p className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" />
-                  Pagamento processado com criptografia pelo Mercado Pago
-                </p>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-3">
+                  <img src="/images/mercado-pago-logo.svg" alt="Mercado Pago" className="h-8 w-auto shrink-0" />
+                  <p className="flex items-start gap-1.5 leading-5">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                    Pagamento processado com criptografia pelo Mercado Pago
+                  </p>
+                </div>
                 <p className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 shrink-0 text-emerald-300" />
                   {plano.metodoLabel}
