@@ -113,6 +113,8 @@ export function CheckoutView({
   // Mercado Pago Card Payment Brick
   const [brickCarregando, setBrickCarregando] = useState(false);
   const brickControllerRef = useRef<{ unmount?: () => void } | null>(null);
+  const nomeCompletoRef = useRef(nomeCompleto);
+  nomeCompletoRef.current = nomeCompleto;
 
   const plano = PLANOS_CHECKOUT[planoId];
   const temMpPublicKey = Boolean(mpPublicKey.trim());
@@ -210,7 +212,7 @@ export function CheckoutView({
                       planoId,
                       cardTokenId: cardFormData.token,
                       email: usuario.email,
-                      nome: nomeCompleto.trim() || usuario.nome,
+                      nome: nomeCompletoRef.current.trim() || usuario.nome,
                     }),
                   });
                   const data = await res.json();
@@ -269,7 +271,7 @@ export function CheckoutView({
         brickControllerRef.current = null;
       }
     };
-  }, [plano.metodo, plano.precoNumero, planoId, temMpPublicKey, mpPublicKey, usuario.email, usuario.nome, nomeCompleto]);
+  }, [plano.metodo, plano.precoNumero, planoId, temMpPublicKey, mpPublicKey, usuario.email, usuario.nome]);
 
   async function handleGerarPix(e: React.FormEvent) {
     e.preventDefault();
