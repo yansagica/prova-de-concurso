@@ -424,7 +424,7 @@ export function PortalHome() {
       </Reveal>
 
       <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-8 rounded-2xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative grid items-center gap-8 overflow-hidden rounded-[32px] border border-blue-300/20 bg-[radial-gradient(circle_at_10%_0%,rgba(0,201,133,0.26),transparent_36%),linear-gradient(135deg,#0D3674_0%,#0B2D63_55%,#061D42_100%)] p-7 text-white shadow-[0_30px_80px_rgba(11,45,99,0.28)] ring-1 ring-white/10 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="text-3xl font-extrabold tracking-[-0.035em]">Quer treinar sem limite diário?</h2>
             <p className="mt-3 max-w-2xl leading-7 text-blue-100">
@@ -434,14 +434,20 @@ export function PortalHome() {
               Ver planos <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="relative aspect-[16/9] w-full">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
             <Image
-              src="/images/simulados-cta.png"
-              alt="Ambiente de simulados e gráficos de evolução no QuestãoProva"
+              src="/images/simulados-cta-v2.svg"
+              alt="Concurseiro fazendo simulado cronometrado no notebook"
               fill
+              unoptimized
               sizes="(max-width: 1024px) 100vw, 680px"
-              className="object-contain scale-110"
+              className="object-cover object-[68%_center]"
             />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,29,66,0.45),transparent_55%),linear-gradient(0deg,rgba(6,29,66,0.42),transparent_48%)]" />
+            <div className="absolute bottom-4 left-4 flex items-center gap-2.5 rounded-2xl border border-white/25 bg-[#061D42]/70 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
+              <Clock className="h-5 w-5 text-emerald-300" />
+              <span className="text-xs font-extrabold">Modo Prova <span className="block font-semibold text-blue-100">cronômetro ligado</span></span>
+            </div>
           </div>
         </div>
       </section>
