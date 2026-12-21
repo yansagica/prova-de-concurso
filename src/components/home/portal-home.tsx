@@ -91,7 +91,7 @@ export function PortalHome() {
       {/* ─── HERO INTEGRADO (ESTILO EDITORIAL COM PALETA AZUL/ESMERALDA) ─── */}
       <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_.92fr]">
             {/* Texto e Busca */}
             <Reveal immediate yOffset={10} className="space-y-6 py-12 lg:py-16">
@@ -183,7 +183,7 @@ export function PortalHome() {
 
       {/* ─── PROVAS OFICIAIS PUBLICADAS NO SUPABASE ─── */}
       {provasPublicadas.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -227,7 +227,7 @@ export function PortalHome() {
 
       {/* ─── CARROSSEL DE BANCAS + CATÁLOGO DE SIMULADOS ─── */}
       <Reveal delay={60}>
-      <section id="bancas" className="mx-auto max-w-7xl space-y-6 px-5 sm:px-8 lg:px-10">
+      <section id="bancas" className="mx-auto max-w-[1440px] space-y-6 px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">

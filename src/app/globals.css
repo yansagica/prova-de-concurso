@@ -163,3 +163,16 @@ body {
     animation: none;
   }
 }
+
+@keyframes pageTurn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-12deg) translateX(10px);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) translateX(0);
+    transform-origin: left center;
+  }
+}

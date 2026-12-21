@@ -83,7 +83,10 @@ export default function LoginPage() {
 
   return (
     <div className="bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)] px-4 py-8 sm:px-6 sm:py-14">
-      <div className="relative mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12">
+      <div
+        key={aba}
+        className="relative mx-auto grid max-w-5xl animate-[pageTurn_0.85s_cubic-bezier(0.22,1,0.36,1)] grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12"
+      >
 
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0B2D63] text-white lg:col-span-5 lg:flex">
           <div className="relative h-72 w-full shrink-0">
@@ -149,7 +152,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div key={aba}>
+          <div>
           <div className="mt-5">
             <h2 className="text-lg font-extrabold text-slate-900">
               {aba === "login" ? "Acesse sua conta" : "Crie sua conta grátis"}

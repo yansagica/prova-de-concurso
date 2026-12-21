@@ -74,7 +74,7 @@ export function PlanosView() {
   return (
     <div className="bg-white text-slate-950">
       <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:px-12 lg:py-20">
           <div className="text-center lg:text-left">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">
             Planos transparentes
@@ -116,7 +116,7 @@ export function PlanosView() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+      <section className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
         {feedback && (
           <div className="mb-6 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-950" role="status">
             {feedback}
