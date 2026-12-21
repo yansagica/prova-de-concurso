@@ -363,7 +363,7 @@ export function CheckoutView({
 
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[linear-gradient(180deg,#F4F8FF_0%,#FFFFFF_45%,#F8FAFC_100%)] py-8 sm:py-12">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         {/* Topo */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -384,53 +384,6 @@ export function CheckoutView({
           </div>
         </div>
 
-        {/* Seletor rápido de plano */}
-        <div className="mb-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {PLANO_ORDEM.map((id) => {
-            const item = PLANOS_CHECKOUT[id];
-            const ativo = id === planoId;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => trocarPlano(id)}
-                className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition sm:p-4 ${
-                  ativo
-                    ? "border-emerald-600 bg-white shadow-[0_12px_30px_rgba(5,150,105,0.14)] ring-2 ring-emerald-500/20"
-                    : "border-slate-200 bg-white/80 hover:border-blue-300 hover:bg-white"
-                }`}
-              >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-extrabold uppercase tracking-wide ${
-                      ativo ? "text-emerald-700" : "text-slate-500"
-                    }`}
-                  >
-                    {id === "pro-anual"
-                      ? "PRO Anual"
-                      : id === "pro-semestral"
-                        ? "PRO Semestral"
-                        : id === "pro-mensal"
-                          ? "PRO Mensal"
-                          : "Reta Final"}
-                  </span>
-                  {item.metodo === "pix" ? (
-                    <QrCode className="h-3.5 w-3.5 text-slate-400" />
-                  ) : (
-                    <CreditCard className="h-3.5 w-3.5 text-slate-400" />
-                  )}
-                </div>
-                <strong className="mt-1.5 text-lg font-extrabold text-slate-950">
-                  {item.precoFormatado}
-                </strong>
-                <span className="text-[11px] font-semibold text-slate-500">
-                  {item.periodo}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Grid principal: Pagamento (esquerda) + Resumo (direita) */}
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Coluna Esquerda: Dados + Pagamento */}
@@ -439,7 +392,7 @@ export function CheckoutView({
             <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-extrabold text-slate-950">
-                  1. Dados do assinante
+                  Passo 1 de 2 · Seus dados
                 </h2>
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
                   Conta conectada
@@ -459,16 +412,10 @@ export function CheckoutView({
                     className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                   />
                 </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                    E-mail da conta
-                  </label>
-                  <input
-                    type="email"
-                    value={usuario.email}
-                    disabled
-                    className="h-12 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-4 text-sm font-semibold text-slate-500"
-                  />
+                <div className="flex items-end pb-1">
+                  <p className="text-sm font-semibold text-slate-500">
+                    Conta conectada: <span className="font-extrabold text-slate-800">{usuario.email}</span>
+                  </p>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -490,7 +437,7 @@ export function CheckoutView({
             <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-extrabold text-slate-950">
-                  2. Pagamento
+                  Passo 2 de 2 · Pagamento
                 </h2>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700">
                   {plano.metodo === "pix" ? (
@@ -818,6 +765,30 @@ export function CheckoutView({
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-7 border-t border-white/15 pt-5">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-200">Trocar de plano</p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {PLANO_ORDEM.map((id) => {
+                    const item = PLANOS_CHECKOUT[id];
+                    const ativo = id === planoId;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => trocarPlano(id)}
+                        aria-pressed={ativo}
+                        className={`rounded-xl border px-3 py-2.5 text-left transition ${ativo ? "border-emerald-300 bg-emerald-400/15 ring-1 ring-emerald-300/50" : "border-white/15 bg-white/5 hover:bg-white/10"}`}
+                      >
+                        <span className="block text-[11px] font-extrabold uppercase tracking-wide text-blue-100">
+                          {id === "pro-anual" ? "PRO Anual" : id === "pro-semestral" ? "PRO Semestral" : id === "pro-mensal" ? "PRO Mensal" : "Reta Final"}
+                        </span>
+                        <span className="mt-0.5 block text-sm font-extrabold text-white">{item.precoFormatado}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <div className="mt-7 space-y-2.5 border-t border-white/15 pt-5 text-xs font-semibold text-blue-200">
                 <p className="flex items-center gap-2">
