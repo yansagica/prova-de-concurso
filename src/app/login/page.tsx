@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Mail,
@@ -84,7 +85,19 @@ export default function LoginPage() {
     <div className="bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)] px-4 py-8 sm:px-6 sm:py-14">
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.12)] lg:grid-cols-12">
 
-        <div className="relative hidden flex-col justify-between bg-[#0B2D63] p-9 text-white lg:col-span-5 lg:flex">
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0B2D63] text-white lg:col-span-5 lg:flex">
+          <div className="relative h-72 w-full shrink-0">
+            <Image
+              src="/images/login-estudante.webp"
+              alt="Estudante se preparando para concurso público no notebook"
+              fill
+              priority
+              sizes="(max-width: 1024px) 0vw, 38vw"
+              className="object-cover object-top"
+            />
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2D63] to-transparent" />
+          </div>
+          <div className="flex flex-1 flex-col justify-between p-9 pt-2">
           <BrandLogo inverse />
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">Área do concurseiro</p>
@@ -96,6 +109,7 @@ export default function LoginPage() {
             </div>
           </div>
           <p className="text-xs leading-5 text-blue-200">Questões oficiais e inéditas identificadas separadamente.</p>
+          </div>
         </div>
 
         {/* Coluna Direita: Formulário Compacto */}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   BarChart3,
@@ -88,7 +89,18 @@ export function LandingHome() {
             </ul>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.14)]">
+          <div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-white shadow-[0_24px_60px_rgba(11,45,99,0.16)]">
+              <Image
+                src="/images/home-hero.jpg"
+                alt="Estudante resolvendo simulado no QuestãoProva"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative z-10 mx-3 -mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(11,45,99,0.14)] sm:mx-6">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700">
                 Teste agora
@@ -147,6 +159,7 @@ export function LandingHome() {
                 </div>
               )}
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -187,7 +200,17 @@ export function LandingHome() {
             dos seus erros e voltar neles até o assunto deixar de custar pontos.
           </p>
         </div>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid items-center gap-6 lg:grid-cols-[.9fr_1.1fr]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-slate-200 bg-blue-50">
+            <Image
+              src="/images/home-diferenciais.jpg"
+              alt="Painel de desempenho e revisão de erros do QuestãoProva"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="grid gap-4">
           {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
@@ -203,6 +226,7 @@ export function LandingHome() {
               </article>
             );
           })}
+          </div>
         </div>
       </section>
 
@@ -217,6 +241,15 @@ export function LandingHome() {
               Sem montar planilha, sem caçar gabarito em PDF e sem perder o que
               você errou na semana passada.
             </p>
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200">
+              <Image
+                src="/images/home-steps.jpg"
+                alt="Ambiente de simulado cronometrado no QuestãoProva"
+                fill
+                sizes="(max-width: 1024px) 100vw, 38vw"
+                className="object-cover"
+              />
+            </div>
           </div>
           <ol className="divide-y divide-slate-200 border-y border-slate-200 bg-white px-6">
             {STEPS.map(([numero, titulo, descricao]) => (
@@ -233,7 +266,7 @@ export function LandingHome() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-        <div className="grid items-center gap-8 rounded-3xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-[#0B2D63] p-7 text-white sm:p-10 lg:grid-cols-[1fr_.85fr_auto]">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
               <ShieldCheck className="h-4 w-4" /> Preço claro, sem fidelidade no mensal
@@ -245,6 +278,15 @@ export function LandingHome() {
               O PRO libera questões ilimitadas, comentários completos e revisão
               automática dos erros.
             </p>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image
+              src="/images/home-cta.jpg"
+              alt="Estudantes comemorando evolução nos simulados"
+              fill
+              sizes="(max-width: 1024px) 100vw, 34vw"
+              className="object-cover"
+            />
           </div>
           <div className="lg:text-right">
             <p className="text-sm font-bold text-blue-200">a partir de</p>

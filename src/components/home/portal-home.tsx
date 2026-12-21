@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   Clock,
@@ -91,7 +92,7 @@ export function PortalHome() {
       <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-3xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_.92fr]">
             {/* Texto e Busca */}
             <Reveal immediate yOffset={10} className="space-y-6 py-12 lg:py-16">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/85 px-3.5 py-1 text-xs font-bold text-blue-900 shadow-2xs backdrop-blur-xs">
@@ -165,6 +166,16 @@ export function PortalHome() {
                 </span>
               </div>
             </Reveal>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white shadow-[0_24px_60px_rgba(11,45,99,0.16)]">
+              <Image
+                src="/images/hero-estudante.jpg"
+                alt="Concurseira focada resolvendo simulado com caneta azul e notebook"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 46vw"
+                className="object-cover object-center"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -419,6 +430,14 @@ export function PortalHome() {
             <p className="mt-3 max-w-2xl leading-7 text-blue-100">
               O PRO libera questões ilimitadas, comentários completos e revisão automática dos erros a partir de R$ 19,90/mês.
             </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image src="/images/estudo-celular.webp" alt="Estudante resolvendo questões pelo celular" fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" />
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image src="/images/gabarito-mesa.webp" alt="Material de estudo e gabarito sobre a mesa" fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" />
+            </div>
           </div>
           <Link href="/planos" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-400">
             Ver planos <ArrowRight className="h-4 w-4" />

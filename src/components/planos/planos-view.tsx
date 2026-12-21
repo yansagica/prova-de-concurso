@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Check, ChevronDown, CreditCard, QrCode, ShieldCheck, X } from "lucide-react";
 
 type Ciclo = "mensal" | "semestral" | "anual";
@@ -73,14 +74,15 @@ export function PlanosView() {
   return (
     <div className="bg-white text-slate-950">
       <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8 lg:px-10 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:py-20">
+          <div className="text-center lg:text-left">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">
             Planos transparentes
           </p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:mx-0">
             Comece grátis. <span className="text-blue-800">Evolua sem fidelidade.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg lg:mx-0">
             Teste o método com 10 questões por dia e desbloqueie treino
             ilimitado, comentários completos e revisão automática quando fizer sentido.
           </p>
@@ -99,6 +101,17 @@ export function PlanosView() {
                 {item}
               </button>
             ))}
+          </div>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white shadow-[0_24px_60px_rgba(11,45,99,0.16)]">
+            <Image
+              src="/images/conquista-aprovacao.webp"
+              alt="Concurseiro comemorando evolução nos simulados pelo notebook"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 44vw"
+              className="object-cover object-center"
+            />
           </div>
         </div>
       </section>
