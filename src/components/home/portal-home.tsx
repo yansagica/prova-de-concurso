@@ -425,14 +425,40 @@ export function PortalHome() {
 
       <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="relative grid items-center gap-8 overflow-hidden rounded-[32px] border border-blue-300/20 bg-[radial-gradient(circle_at_10%_0%,rgba(0,201,133,0.26),transparent_36%),linear-gradient(135deg,#0D3674_0%,#0B2D63_55%,#061D42_100%)] p-7 text-white shadow-[0_30px_80px_rgba(11,45,99,0.28)] ring-1 ring-white/10 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <h2 className="text-3xl font-extrabold tracking-[-0.035em]">Quer treinar sem limite diário?</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-blue-100">
-              O PRO libera questões ilimitadas, comentários completos e revisão automática dos erros a partir de R$ 19,90/mês.
+          <div className="relative">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
+              <ShieldCheck className="h-4 w-4" /> Menos que uma taxa de inscrição
             </p>
-            <Link href="/planos" className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-400 sm:w-auto">
-              Ver planos <ArrowRight className="h-4 w-4" />
-            </Link>
+            <h2 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
+              15 questões por dia mantêm o ritmo. O PRO acelera sua evolução.
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-blue-100">
+              Continue grátis pelo tempo que quiser. Quando o limite diário
+              começar a travar seu treino, o PRO libera questões ilimitadas,
+              explica cada alternativa e faz seus erros voltarem para revisão
+              antes que custem sua vaga.
+            </p>
+            <ul className="mt-7 flex flex-wrap gap-2 text-xs font-extrabold text-blue-50">
+              {["Questões ilimitadas", "Comentário por alternativa", "Revisão automática dos erros", "Desempenho por assunto"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" /> {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
+              <Link href="/planos" className="group inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[linear-gradient(135deg,#00C985_0%,#00A86B_55%,#047857_100%)] px-7 text-base font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38),inset_0_1px_0_rgba(255,255,255,0.38)] ring-1 ring-emerald-300/40 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,168,107,0.45)]">
+                Quero treinar sem limite <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <p>
+                <span className="block text-sm font-bold text-blue-200">a partir de</span>
+                <strong className="text-3xl font-extrabold tracking-tight">
+                  R$ 19,90<span className="text-base text-blue-200">/mês</span>
+                </strong>
+              </p>
+            </div>
+            <p className="mt-5 text-sm font-semibold text-blue-200">
+              Sem fidelidade no mensal. Cancele quando quiser e continue no gratuito.
+            </p>
           </div>
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
             <Image
