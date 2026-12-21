@@ -66,7 +66,7 @@ export default function TermosPage() {
             <ul className="list-disc space-y-2 pl-5">
               <li>
                 <strong className="text-slate-800">Plano Grátis:</strong> oferece cota
-                diária gratuita de questões (10 questões por dia) com gabarito oficial
+                diária gratuita de questões (15 questões por dia) com gabarito oficial
                 simples e exibição de anúncios publicitários.
               </li>
               <li>

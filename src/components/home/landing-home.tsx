@@ -77,7 +77,7 @@ export function LandingHome() {
                 href="/simulados"
                 className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-7 text-base font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700"
               >
-                Quero minhas 10 questões grátis
+                Quero minhas 15 questões grátis
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
@@ -88,7 +88,7 @@ export function LandingHome() {
               </Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
-              {["10 questões grátis todos os dias", "Sem cartão e sem compromisso", "Gabarito oficial da banca"].map(
+              {["15 questões grátis todos os dias", "Sem cartão e sem compromisso", "Gabarito oficial da banca"].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-emerald-600" />
@@ -239,7 +239,7 @@ export function LandingHome() {
               Seu próximo ponto pode estar no erro que você ainda não revisou.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-blue-100">
-              Comece com 10 questões grátis hoje. Com o PRO, você treina sem
+              Comece com 15 questões grátis hoje. Com o PRO, você treina sem
               limite, destrava a explicação de cada alternativa e deixa a
               revisão dos erros no automático.
             </p>

@@ -29,7 +29,7 @@ const PRO = {
 } satisfies Record<Ciclo, { preco: string; periodo: string; detalhe: string; cta: string }>;
 
 const COMPARATIVO = [
-  ["Questões por dia", "10", "Ilimitadas", "Ilimitadas"],
+  ["Questões por dia", "15", "Ilimitadas", "Ilimitadas"],
   ["Cronômetro e cartão de respostas", true, true, true],
   ["Gabarito oficial", true, true, true],
   ["Comentário alternativa por alternativa", false, true, true],
@@ -41,7 +41,7 @@ const COMPARATIVO = [
 const FAQS = [
   {
     q: "Preciso de cartão para começar?",
-    a: "Não. O plano gratuito permite resolver 10 questões por dia. O cartão só é necessário se você escolher o PRO mensal recorrente.",
+    a: "Não. O plano gratuito permite resolver 15 questões por dia. O cartão só é necessário se você escolher o PRO mensal recorrente.",
   },
   {
     q: "Qual é a diferença entre semestral e anual?",
@@ -83,7 +83,7 @@ export function PlanosView() {
             Comece grátis. <span className="text-blue-800">Evolua sem fidelidade.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg lg:mx-0">
-            Teste o método com 10 questões por dia e desbloqueie treino
+            Teste o método com 15 questões por dia e desbloqueie treino
             ilimitado, comentários completos e revisão automática quando fizer sentido.
           </p>
           <div className="mt-8 inline-flex rounded-full border border-slate-300 bg-white p-1" role="tablist" aria-label="Período do plano PRO">
@@ -128,7 +128,7 @@ export function PlanosView() {
             <p className="mt-5 text-4xl font-extrabold tracking-tight">R$ 0</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">Para conhecer a plataforma e manter o hábito diário.</p>
             <ul className="mt-7 flex-1 space-y-3 text-sm font-semibold text-slate-700">
-              {["10 questões por dia", "Cronômetro de prova", "Gabarito oficial", "Com anúncios"].map((item) => (
+              {["15 questões por dia", "Cronômetro de prova", "Gabarito oficial", "Com anúncios"].map((item) => (
                 <li key={item} className="flex gap-2.5"><Check className="h-5 w-5 shrink-0 text-emerald-600" />{item}</li>
               ))}
             </ul>
