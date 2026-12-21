@@ -193,6 +193,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .study-page, .study-chip, .study-check { animation: none; }
+}
 @keyframes pageTurn {
   0% {
     opacity: 0;
