@@ -86,7 +86,7 @@ export function PlanosView() {
               15 questões por dia para manter o ritmo. Quando o limite travar
               seu treino, o PRO libera tudo por menos que uma taxa de inscrição.
             </p>
-            <div className="mt-9 inline-flex rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur" role="tablist" aria-label="Período do plano PRO">
+            <div className="mt-9 flex w-full max-w-md rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur sm:inline-flex sm:w-auto" role="tablist" aria-label="Período do plano PRO">
               {(Object.keys(PRO) as Ciclo[]).map((item) => (
                 <button
                   key={item}
@@ -94,17 +94,20 @@ export function PlanosView() {
                   role="tab"
                   aria-selected={ciclo === item}
                   onClick={() => setCiclo(item)}
-                  className={`rounded-full px-4 py-2.5 text-sm font-extrabold capitalize transition sm:px-6 ${
+                  className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-2 text-sm font-extrabold capitalize transition sm:flex-none sm:flex-row sm:gap-0 sm:px-6 sm:py-2.5 ${
                     ciclo === item ? "bg-emerald-500 text-white shadow-[0_10px_28px_rgba(0,201,133,0.4)]" : "text-blue-100 hover:text-white"
                   }`}
                 >
                   {item}
-                  {item === "anual" && <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-[10px]">-25%</span>}
-                  {item === "semestral" && <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-[10px]">-17%</span>}
+                  {item === "anual" && <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] sm:ml-2">-25%</span>}
+                  {item === "semestral" && <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] sm:ml-2">-17%</span>}
                 </button>
               ))}
             </div>
-            <p className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-blue-200 lg:justify-start">
+            <p className="mt-4 text-base font-extrabold text-white" aria-live="polite">
+              PRO {ciclo}: {pro.preco} <span className="font-semibold text-blue-200">{pro.periodo}</span>
+            </p>
+            <p className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-blue-200 lg:justify-start">
               <ShieldCheck className="h-5 w-5 text-emerald-300" />
               Sem cartão para começar · cancele o mensal quando quiser
             </p>
