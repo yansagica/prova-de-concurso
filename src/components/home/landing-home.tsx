@@ -112,6 +112,7 @@ export function LandingHome() {
                 alt="Estudante resolvendo simulado no QuestãoProva"
                 fill
                 priority
+                quality={92}
                 sizes="(max-width: 1024px) 100vw, 54vw"
                 className="object-cover"
               />
@@ -160,6 +161,7 @@ export function LandingHome() {
               src="/images/home-diferenciais.jpg"
               alt="Painel de desempenho e revisão de erros do QuestãoProva"
               fill
+              quality={92}
               sizes="(max-width: 1024px) 100vw, 52vw"
               className="object-cover"
             />
@@ -218,6 +220,7 @@ export function LandingHome() {
                 src="/images/home-steps.jpg"
                 alt="Ambiente de simulado cronometrado no QuestãoProva"
                 fill
+                quality={92}
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
@@ -270,6 +273,7 @@ export function LandingHome() {
               src="/images/home-cta.jpg"
               alt="Estudantes comemorando evolução nos simulados"
               fill
+              quality={92}
               sizes="(max-width: 1024px) 100vw, 44vw"
               className="object-cover"
             />
