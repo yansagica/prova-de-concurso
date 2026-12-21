@@ -799,8 +799,11 @@ export function CheckoutView({
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-center border-t border-white/15 pt-5">
-                <img src="/images/mercado-pago-logo.svg" alt="Mercado Pago" className="h-12 w-12 rounded-2xl bg-white object-contain p-1.5" />
+              <div className="mt-6 flex items-center gap-3 border-t border-white/15 pt-5">
+                <img src="/images/mercado-pago-logo.svg" alt="Mercado Pago" className="h-11 w-11 shrink-0 rounded-xl bg-white object-contain p-1" />
+                <p className="text-xs font-semibold leading-5 text-blue-200">
+                  Pagamento processado com criptografia pelo Mercado Pago
+                </p>
               </div>
             </div>
           </aside>
