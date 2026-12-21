@@ -72,20 +72,20 @@ export function LandingHome() {
               nas mesmas pegadinhas sem perceber. Treine com questões oficiais,
               confira o gabarito da banca e descubra onde sua nota está vazando.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/simulados"
-                className="group relative inline-flex h-14 items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00B978_0%,#009E67_55%,#047857_100%)] px-8 text-base font-extrabold text-white shadow-[0_16px_35px_rgba(0,158,103,0.32),inset_0_1px_0_rgba(255,255,255,0.35)] ring-1 ring-emerald-700/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(0,158,103,0.38),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 active:translate-y-0"
+                className="group relative inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00B978_0%,#009E67_55%,#047857_100%)] px-6 text-[15px] sm:px-7 sm:text-base xl:px-8 font-extrabold text-white shadow-[0_16px_35px_rgba(0,158,103,0.32),inset_0_1px_0_rgba(255,255,255,0.35)] ring-1 ring-emerald-700/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(0,158,103,0.38),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 active:translate-y-0"
               >
                 Testar meu nível grátis
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/planos"
-                className="group inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-blue-200/90 bg-white/85 px-8 text-base font-extrabold text-[#0B2D63] shadow-[0_10px_30px_rgba(11,45,99,0.10)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-[0_18px_40px_rgba(11,45,99,0.16)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/20 active:translate-y-0"
+                className="group inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-blue-200/90 bg-white/85 px-6 text-[15px] sm:px-7 sm:text-base xl:px-8 font-extrabold text-[#0B2D63] shadow-[0_10px_30px_rgba(11,45,99,0.10)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-[0_18px_40px_rgba(11,45,99,0.16)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/20 active:translate-y-0"
               >
                 Quero parar de repetir erros
-                <ArrowRight className="h-5 w-5 text-emerald-600 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 shrink-0 text-emerald-600 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-600">
@@ -203,9 +203,9 @@ export function LandingHome() {
               </p>
               <Link
                 href="/simulados"
-                className="group mt-8 inline-flex h-13 items-center gap-2.5 rounded-2xl bg-[linear-gradient(135deg,#123A7A_0%,#0B2D63_60%,#08224D_100%)] px-7 text-sm font-extrabold text-white shadow-[0_16px_35px_rgba(11,45,99,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-blue-950/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(11,45,99,0.34),inset_0_1px_0_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/25 active:translate-y-0"
+                className="group mt-8 inline-flex h-13 items-center gap-2.5 whitespace-nowrap rounded-2xl bg-[linear-gradient(135deg,#123A7A_0%,#0B2D63_60%,#08224D_100%)] px-7 text-sm font-extrabold text-white shadow-[0_16px_35px_rgba(11,45,99,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-blue-950/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(11,45,99,0.34),inset_0_1px_0_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-700/25 active:translate-y-0"
               >
-                Começar meu treino de hoje <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                Começar meu treino de hoje <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
             <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_24px_60px_rgba(11,45,99,0.14)]">
@@ -248,9 +248,9 @@ export function LandingHome() {
             <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
               <Link
                 href="/planos"
-                className="group relative inline-flex h-14 items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00C985_0%,#00A86B_55%,#047857_100%)] px-8 text-base font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38),inset_0_1px_0_rgba(255,255,255,0.38)] ring-1 ring-emerald-300/40 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,168,107,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/40 active:translate-y-0"
+                className="group relative inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#00C985_0%,#00A86B_55%,#047857_100%)] px-6 text-[15px] sm:px-7 sm:text-base xl:px-8 font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38),inset_0_1px_0_rgba(255,255,255,0.38)] ring-1 ring-emerald-300/40 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,168,107,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/40 active:translate-y-0"
               >
-                Quero treinar sem limite <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                Quero treinar sem limite <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <p>
                 <span className="block text-sm font-bold text-blue-200">a partir de</span>
