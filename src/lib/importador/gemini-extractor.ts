@@ -23,6 +23,8 @@ export interface QuestaoExtraida {
   tipo: "multipla_escolha" | "certo_errado";
   disciplina_slug: string;
   assunto_slug: string;
+  classificacao_confianca: number;
+  classificacao_justificativa: string;
   texto_apoio_codigo?: string | null;
   enunciado: string;
   alternativas: Array<{ letra: string; texto: string }>;
@@ -58,6 +60,8 @@ interface QuestaoBrutaSemGabarito {
   tipo: "multipla_escolha" | "certo_errado";
   disciplina_slug: string;
   assunto_slug: string;
+  classificacao_confianca: number;
+  classificacao_justificativa: string;
   texto_apoio_codigo?: string | null;
   enunciado: string;
   alternativas: Array<{ letra: string; texto: string }>;
@@ -199,7 +203,9 @@ REGRAS OBRIGATÓRIAS:
    - Para provas estilo Cebraspe de Julgar Itens (sem alternativas A-E), use "tipo": "certo_errado" e alternativas [{"letra":"C","texto":"Certo"},{"letra":"E","texto":"Errado"}].
    - Para provas de múltipla escolha, use "tipo": "multipla_escolha" com as letras A, B, C, D (e E se houver).
 6. TAXONOMIA CONTROLADA:
-   - Classifique "disciplina_slug" e "assunto_slug" EXCLUSIVAMENTE usando um dos slugs da lista abaixo (se não tiver certeza, use "outras" e "classificacao-pendente"):
+   - Classifique "disciplina_slug" e "assunto_slug" EXCLUSIVAMENTE usando um dos slugs da lista abaixo. Nunca invente disciplina ou assunto.
+   - Em "classificacao_confianca", informe de 0 a 1 o quanto você tem certeza do encaixe. Abaixo de 0.70, ou se nenhum assunto encaixar, use "outras" e "classificacao-pendente".
+   - Em "classificacao_justificativa", explique em uma frase curta por que esse assunto foi escolhido.
 ${listaTaxonomia}
 7. FIDELIDADE:
    - Mantenha o texto do enunciado e das alternativas fiel ao PDF oficial, sem inventar respostas ou comentários nesta etapa.`;
@@ -253,6 +259,8 @@ ${listaTaxonomia}
                   },
                   disciplina_slug: { type: Type.STRING },
                   assunto_slug: { type: Type.STRING },
+                  classificacao_confianca: { type: Type.NUMBER },
+                  classificacao_justificativa: { type: Type.STRING },
                   texto_apoio_codigo: { type: Type.STRING, nullable: true },
                   enunciado: { type: Type.STRING },
                   alternativas: {
@@ -277,6 +285,8 @@ ${listaTaxonomia}
                   "tipo",
                   "disciplina_slug",
                   "assunto_slug",
+                  "classificacao_confianca",
+                  "classificacao_justificativa",
                   "enunciado",
                   "alternativas",
                   "possui_imagem",
@@ -615,6 +625,8 @@ export async function extrairProvaComGemini(
         tipo: q.tipo,
         disciplina_slug: q.disciplina_slug,
         assunto_slug: q.assunto_slug,
+        classificacao_confianca: q.classificacao_confianca ?? 0,
+        classificacao_justificativa: q.classificacao_justificativa ?? "",
         texto_apoio_codigo: q.texto_apoio_codigo,
         enunciado: q.enunciado,
         alternativas: q.alternativas,
@@ -633,6 +645,8 @@ export async function extrairProvaComGemini(
       tipo: q.tipo,
       disciplina_slug: q.disciplina_slug,
       assunto_slug: q.assunto_slug,
+      classificacao_confianca: q.classificacao_confianca ?? 0,
+      classificacao_justificativa: q.classificacao_justificativa ?? "",
       texto_apoio_codigo: q.texto_apoio_codigo,
       enunciado: q.enunciado,
       alternativas: q.alternativas,

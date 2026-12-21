@@ -56,7 +56,8 @@ export async function POST(
         .eq("status", "em_revisao")
         .eq("possui_imagem", false)
         .eq("anulada", false)
-        .neq("gabarito", "?"),
+        .neq("gabarito", "?")
+        .neq("classificacao_status", "pendente"),
       supabase
         .from("textos_apoio")
         .select("id, status_direitos, tratamento")

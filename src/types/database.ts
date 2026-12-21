@@ -223,6 +223,7 @@ export interface Database {
         Row: {
           id: string;
           disciplina_id: string;
+          parent_id: string | null;
           nome: string;
           slug: string;
           ordem: number;
@@ -232,6 +233,7 @@ export interface Database {
         Insert: {
           id?: string;
           disciplina_id: string;
+          parent_id?: string | null;
           nome: string;
           slug: string;
           ordem?: number;
@@ -240,6 +242,7 @@ export interface Database {
         };
         Update: {
           disciplina_id?: string;
+          parent_id?: string | null;
           nome?: string;
           slug?: string;
           ordem?: number;
@@ -303,6 +306,9 @@ export interface Database {
           dificuldade: DificuldadeQuestao | null;
           fundamento_normativo: string | null;
           gerado_por_modelo: string | null;
+          classificacao_confianca: number | null;
+          classificacao_status: "sugerida" | "pendente" | "confirmada";
+          classificacao_justificativa: string | null;
           status: StatusQuestao;
           hash_enunciado: string;
           revisado_por: string | null;
@@ -331,6 +337,9 @@ export interface Database {
           dificuldade?: DificuldadeQuestao | null;
           fundamento_normativo?: string | null;
           gerado_por_modelo?: string | null;
+          classificacao_confianca?: number | null;
+          classificacao_status?: "sugerida" | "pendente" | "confirmada";
+          classificacao_justificativa?: string | null;
           status?: StatusQuestao;
           hash_enunciado: string;
           revisado_por?: string | null;
@@ -358,6 +367,9 @@ export interface Database {
           dificuldade?: DificuldadeQuestao | null;
           fundamento_normativo?: string | null;
           gerado_por_modelo?: string | null;
+          classificacao_confianca?: number | null;
+          classificacao_status?: "sugerida" | "pendente" | "confirmada";
+          classificacao_justificativa?: string | null;
           status?: StatusQuestao;
           hash_enunciado?: string;
           revisado_por?: string | null;

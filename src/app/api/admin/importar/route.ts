@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     const urlOficialGabarito = String(
       formData.get("urlOficialGabarito") ?? ""
     ).trim();
+    const disciplinaFocoSlug = String(formData.get("disciplinaFocoSlug") ?? "").trim();
     const descobertaVia =
       String(formData.get("descobertaVia") ?? "").trim() || null;
 
@@ -125,7 +126,10 @@ export async function POST(request: Request) {
     const disciplinas = discRes.data ?? [];
     const assuntos = assRes.data ?? [];
 
-    const taxonomia: TaxonomiaDisciplina[] = disciplinas.map((d) => ({
+    const disciplinasParaIA = disciplinaFocoSlug
+      ? disciplinas.filter((d) => d.slug === disciplinaFocoSlug || d.slug === "outras")
+      : disciplinas;
+    const taxonomia: TaxonomiaDisciplina[] = disciplinasParaIA.map((d) => ({
       id: d.id,
       nome: d.nome,
       slug: d.slug,
@@ -363,6 +367,12 @@ export async function POST(request: Request) {
         erros_alternativas:
           Object.keys(errosObj).length > 0 ? errosObj : null,
         dificuldade: q.dificuldade,
+        classificacao_confianca: Math.max(0, Math.min(1, q.classificacao_confianca ?? 0)),
+        classificacao_status:
+          q.disciplina_slug === "outras" || (q.classificacao_confianca ?? 0) < 0.7
+            ? "pendente"
+            : "sugerida",
+        classificacao_justificativa: q.classificacao_justificativa || null,
         status: q.anulada ? "anulada" : "em_revisao",
         hash_enunciado: hash,
       };
@@ -445,7 +455,7 @@ export async function POST(request: Request) {
       supabase
         .from("questoes")
         .select(
-          "id, numero_na_prova, tipo, disciplina_id, assunto_id, texto_apoio_id, enunciado, alternativas, gabarito, anulada, possui_imagem, comentario_professor, status"
+          "id, numero_na_prova, tipo, disciplina_id, assunto_id, classificacao_confianca, classificacao_status, classificacao_justificativa, texto_apoio_id, enunciado, alternativas, gabarito, anulada, possui_imagem, comentario_professor, status"
         )
         .eq("prova_id", prova.id)
         .order("numero_na_prova", { ascending: true }),

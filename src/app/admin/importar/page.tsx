@@ -38,6 +38,7 @@ interface DisciplinaOption {
 interface AssuntoOption {
   id: string;
   disciplina_id: string;
+  parent_id?: string | null;
   nome: string;
   slug: string;
 }
@@ -72,6 +73,9 @@ interface QuestaoStaging {
   tipo: "multipla_escolha" | "certo_errado";
   disciplina_id: string;
   assunto_id: string | null;
+  classificacao_confianca?: number | null;
+  classificacao_status?: string | null;
+  classificacao_justificativa?: string | null;
   texto_apoio_id: string | null;
   enunciado: string;
   alternativas: Array<{ letra: string; texto: string }>;
@@ -114,6 +118,7 @@ export default function AdminImportarPage() {
   const [urlOficialProva, setUrlOficialProva] = useState("");
   const [urlOficialGabarito, setUrlOficialGabarito] = useState("");
   const [descobertaVia, setDescobertaVia] = useState("");
+  const [disciplinaFocoSlug, setDisciplinaFocoSlug] = useState("");
 
   // Estados de execução
   const [carregandoTaxonomia, setCarregandoTaxonomia] = useState(true);
@@ -210,6 +215,7 @@ export default function AdminImportarPage() {
       fd.append("urlOficialProva", urlOficialProva.trim());
       fd.append("urlOficialGabarito", urlOficialGabarito.trim());
       if (descobertaVia.trim()) fd.append("descobertaVia", descobertaVia.trim());
+      if (disciplinaFocoSlug) fd.append("disciplinaFocoSlug", disciplinaFocoSlug);
       if (questaoInicio.trim()) fd.append("questaoInicio", questaoInicio.trim());
       if (questaoFim.trim()) fd.append("questaoFim", questaoFim.trim());
 
@@ -479,6 +485,10 @@ export default function AdminImportarPage() {
             incluindo gabaritos multi-cargo e importação por faixas para provas longas.
           </p>
         </div>
+        <div className="flex gap-2">
+        <a href="/admin/taxonomia" className="inline-flex items-center gap-2 self-start rounded-xl bg-blue-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-800">
+          Cadastrar assuntos
+        </a>
         <button
           type="button"
           onClick={carregarTaxonomia}
@@ -487,6 +497,7 @@ export default function AdminImportarPage() {
           <RefreshCw className={`h-3.5 w-3.5 ${carregandoTaxonomia ? "animate-spin" : ""}`} />
           Atualizar
         </button>
+        </div>
       </div>
 
       {erro && (
@@ -631,6 +642,24 @@ export default function AdminImportarPage() {
                 className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white px-3 text-sm font-medium text-slate-800 shadow-2xs outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-slate-700">
+              Disciplina da prova (opcional)
+            </label>
+            <CustomSelect
+              value={disciplinaFocoSlug}
+              onChange={setDisciplinaFocoSlug}
+              searchable
+              options={[
+                { value: "", label: "Prova multidisciplinar — IA classifica tudo" },
+                ...disciplinas.filter((d) => d.slug !== "outras").map((d) => ({ value: d.slug, label: d.nome })),
+              ]}
+            />
+            <p className="mt-1 text-[11px] text-slate-500">
+              Se a faixa importada é de uma disciplina só, selecione para a IA escolher apenas o assunto dentro dela.
+            </p>
           </div>
 
           <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
@@ -950,6 +979,12 @@ export default function AdminImportarPage() {
                       <span className="rounded-lg bg-emerald-100 px-2 py-0.5 font-mono text-xs font-bold text-emerald-800">
                         Gabarito: {q.gabarito}
                       </span>
+                      {q.classificacao_status === "pendente" && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold text-orange-900" title={q.classificacao_justificativa ?? undefined}>
+                          <AlertTriangle className="h-3 w-3" />
+                          Classificação pendente{typeof q.classificacao_confianca === "number" ? ` (${Math.round(q.classificacao_confianca * 100)}%)` : ""}
+                        </span>
+                      )}
                       {temConflito && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                           <AlertTriangle className="h-3 w-3 text-amber-700" />
