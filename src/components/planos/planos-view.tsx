@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, ChevronDown, CreditCard, QrCode, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, CreditCard, Crown, QrCode, ShieldCheck, Sparkles, Timer, X } from "lucide-react";
 
 type Ciclo = "mensal" | "semestral" | "anual";
 
@@ -73,45 +73,60 @@ export function PlanosView() {
 
   return (
     <div className="bg-white text-slate-950">
-      <section className="border-b border-slate-200 bg-[linear-gradient(135deg,#EEF4FF_0%,#FFFFFF_58%,#ECFDF5_100%)]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:px-12 lg:py-20">
+      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_85%_0%,rgba(0,201,133,0.28),transparent_34%),linear-gradient(135deg,#061D42_0%,#0B2D63_58%,#0D3674_100%)] text-white">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-24">
           <div className="text-center lg:text-left">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">
-            Planos transparentes
-          </p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:mx-0">
-            Comece grátis. <span className="text-blue-800">Evolua sem fidelidade.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg lg:mx-0">
-            Teste o método com 15 questões por dia e desbloqueie treino
-            ilimitado, comentários completos e revisão automática quando fizer sentido.
-          </p>
-          <div className="mt-8 inline-flex rounded-full border border-slate-300 bg-white p-1" role="tablist" aria-label="Período do plano PRO">
-            {(Object.keys(PRO) as Ciclo[]).map((item) => (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={ciclo === item}
-                onClick={() => setCiclo(item)}
-                className={`rounded-full px-4 py-2 text-sm font-extrabold capitalize transition sm:px-5 ${
-                  ciclo === item ? "bg-[#0B2D63] text-white" : "text-slate-600 hover:text-slate-950"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
+              <Sparkles className="h-4 w-4" /> Planos transparentes, sem fidelidade
+            </p>
+            <h1 className="mx-auto mt-6 max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:mx-0">
+              Comece grátis. <span className="text-emerald-300">Evolua sem limite.</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-blue-100 lg:mx-0">
+              15 questões por dia para manter o ritmo. Quando o limite travar
+              seu treino, o PRO libera tudo por menos que uma taxa de inscrição.
+            </p>
+            <div className="mt-9 inline-flex rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur" role="tablist" aria-label="Período do plano PRO">
+              {(Object.keys(PRO) as Ciclo[]).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  aria-selected={ciclo === item}
+                  onClick={() => setCiclo(item)}
+                  className={`rounded-full px-4 py-2.5 text-sm font-extrabold capitalize transition sm:px-6 ${
+                    ciclo === item ? "bg-emerald-500 text-white shadow-[0_10px_28px_rgba(0,201,133,0.4)]" : "text-blue-100 hover:text-white"
+                  }`}
+                >
+                  {item}
+                  {item === "anual" && <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-[10px]">-25%</span>}
+                  {item === "semestral" && <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-[10px]">-17%</span>}
+                </button>
+              ))}
+            </div>
+            <p className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-blue-200 lg:justify-start">
+              <ShieldCheck className="h-5 w-5 text-emerald-300" />
+              Sem cartão para começar · cancele o mensal quando quiser
+            </p>
           </div>
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white shadow-[0_24px_60px_rgba(11,45,99,0.16)]">
-            <Image
-              src="/images/conquista-aprovacao.webp"
-              alt="Concurseiro comemorando evolução nos simulados pelo notebook"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 44vw"
-              className="object-cover object-center"
-            />
+          <div className="relative">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[32px] border border-white/20 shadow-[0_36px_90px_rgba(0,0,0,0.38)]">
+              <Image
+                src="/images/conquista-aprovacao.webp"
+                alt="Concurseiro comemorando evolução nos simulados pelo notebook"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                className="object-cover object-center"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,29,66,0.42),transparent_52%)]" />
+            </div>
+            <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#061D42]/80 px-4 py-3 shadow-2xl backdrop-blur-md">
+              <Crown className="h-6 w-6 text-emerald-300" />
+              <span className="text-sm font-extrabold">PRO a partir de R$ 14,92/mês
+                <span className="block text-xs font-semibold text-blue-200">no plano anual no Pix</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -123,7 +138,7 @@ export function PlanosView() {
           </div>
         )}
         <div className="grid items-stretch gap-5 lg:grid-cols-3">
-          <article className="flex flex-col rounded-3xl border border-slate-200 bg-white p-7">
+          <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_18px_50px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.1)]">
             <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-500">Grátis</p>
             <p className="mt-5 text-4xl font-extrabold tracking-tight">R$ 0</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">Para conhecer a plataforma e manter o hábito diário.</p>
@@ -132,12 +147,12 @@ export function PlanosView() {
                 <li key={item} className="flex gap-2.5"><Check className="h-5 w-5 shrink-0 text-emerald-600" />{item}</li>
               ))}
             </ul>
-            <Link href="/simulados" className="mt-8 inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 text-sm font-extrabold transition hover:border-blue-300 hover:text-blue-900">
+            <Link href="/simulados" className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 text-base font-extrabold transition hover:border-blue-300 hover:text-blue-900">
               Começar grátis
             </Link>
           </article>
 
-          <article className="relative flex flex-col rounded-3xl bg-[#0B2D63] p-7 text-white shadow-[0_24px_60px_rgba(11,45,99,0.22)] lg:-my-3 lg:py-10">
+          <article className="relative flex flex-col overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_90%_0%,rgba(0,201,133,0.34),transparent_38%),linear-gradient(150deg,#0D3674,#061D42)] p-8 text-white shadow-[0_36px_90px_rgba(11,45,99,0.34)] ring-1 ring-emerald-300/30 transition hover:-translate-y-1 lg:-my-4 lg:py-12">
             <span className="absolute right-6 top-6 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
               Recomendado
             </span>
@@ -153,14 +168,14 @@ export function PlanosView() {
             <button
               type="button"
               onClick={() => setFeedback(`Checkout do PRO ${ciclo} (${pro.preco} ${pro.periodo}) pronto para conectar ao Mercado Pago.`)}
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-500 text-sm font-extrabold text-white transition hover:bg-emerald-400"
+              className="group mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#00C985,#047857)] text-base font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38)] transition hover:-translate-y-0.5"
             >
               {ciclo === "mensal" ? <CreditCard className="h-4 w-4" /> : <QrCode className="h-4 w-4" />}
               {pro.cta}
             </button>
           </article>
 
-          <article className="flex flex-col rounded-3xl border border-slate-200 bg-white p-7">
+          <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_18px_50px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.1)]">
             <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-500">Passe Reta Final</p>
             <p className="mt-5 text-4xl font-extrabold tracking-tight">R$ 44,90</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">90 dias de PRO em pagamento único no Pix, sem renovação automática.</p>
@@ -172,7 +187,7 @@ export function PlanosView() {
             <button
               type="button"
               onClick={() => setFeedback("Checkout do Passe Reta Final (R$ 44,90 no Pix) pronto para conectar ao Mercado Pago.")}
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-extrabold transition hover:border-blue-300 hover:text-blue-900"
+              className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-slate-950 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-blue-900"
             >
               <QrCode className="h-4 w-4" /> Comprar passe
             </button>
@@ -188,7 +203,7 @@ export function PlanosView() {
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
           <h2 className="text-center text-3xl font-extrabold tracking-[-0.035em]">Compare os planos</h2>
-          <div className="mt-9 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <div className="mt-9 overflow-x-auto rounded-[24px] border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,0.07)]">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -215,9 +230,9 @@ export function PlanosView() {
 
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
         <h2 className="text-center text-3xl font-extrabold tracking-[-0.035em]">Perguntas frequentes</h2>
-        <div className="mt-9 divide-y divide-slate-200 border-y border-slate-200">
+        <div className="mt-9 space-y-3">
           {FAQS.map((faq) => (
-            <details key={faq.q} className="group py-5">
+            <details key={faq.q} className="group rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold marker:hidden">
                 {faq.q}
                 <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" />
@@ -225,6 +240,17 @@ export function PlanosView() {
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{faq.a}</p>
             </details>
           ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-center gap-6 rounded-[32px] bg-[radial-gradient(circle_at_10%_0%,rgba(0,201,133,0.3),transparent_36%),linear-gradient(135deg,#0D3674,#061D42)] px-8 py-12 text-center text-white shadow-[0_30px_80px_rgba(11,45,99,0.28)]">
+          <Timer className="h-9 w-9 text-emerald-300" />
+          <h2 className="max-w-2xl text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl">
+            Seu próximo ponto pode estar no erro que você ainda não revisou.
+          </h2>
+          <Link href="/simulados" className="group inline-flex h-14 items-center gap-2.5 rounded-2xl bg-[linear-gradient(135deg,#00C985,#047857)] px-8 text-base font-extrabold text-white shadow-[0_18px_40px_rgba(0,168,107,0.38)] transition hover:-translate-y-0.5">
+            Começar grátis agora <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
     </div>
