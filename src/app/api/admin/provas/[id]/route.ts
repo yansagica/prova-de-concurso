@@ -30,7 +30,7 @@ export async function GET(
         .order("numero_na_prova", { ascending: true }),
       supabase
         .from("textos_apoio")
-        .select("id, titulo, conteudo, fonte")
+        .select("id, titulo, conteudo, fonte, status_direitos, fonte_url, tratamento")
         .eq("prova_id", id),
     ]);
 

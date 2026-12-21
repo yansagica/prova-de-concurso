@@ -9,6 +9,8 @@ import {
 import { detectarConflitoComentario } from "@/lib/importador/comentario-validator";
 import { gerarHashEnunciado } from "@/lib/importador/hash";
 import type { Database } from "@/types/database";
+import { createHash } from "node:crypto";
+import { isFonteProva, urlHttpsValida } from "@/lib/direitos";
 
 export const maxDuration = 120;
 
@@ -29,6 +31,15 @@ export async function POST(request: Request) {
     const caderno = String(formData.get("caderno") ?? "Unico").trim() || "Unico";
     const nivelRaw = String(formData.get("nivel") ?? "medio").trim();
     const ano = Number(formData.get("ano"));
+    const fonteTipoRaw = String(formData.get("fonteTipo") ?? "").trim();
+    const urlOficialProva = String(
+      formData.get("urlOficialProva") ?? ""
+    ).trim();
+    const urlOficialGabarito = String(
+      formData.get("urlOficialGabarito") ?? ""
+    ).trim();
+    const descobertaVia =
+      String(formData.get("descobertaVia") ?? "").trim() || null;
 
     const questaoInicioRaw = String(formData.get("questaoInicio") ?? "").trim();
     const questaoFimRaw = String(formData.get("questaoFim") ?? "").trim();
@@ -51,6 +62,20 @@ export async function POST(request: Request) {
     if (!bancaId || !orgao || !ano || Number.isNaN(ano)) {
       return NextResponse.json(
         { error: "Preencha banca, órgão e ano válidos." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      !isFonteProva(fonteTipoRaw) ||
+      !urlHttpsValida(urlOficialProva) ||
+      !urlHttpsValida(urlOficialGabarito)
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Informe a fonte oficial e as URLs HTTPS oficiais da prova e do gabarito. Agregadores devem ser usados apenas para descoberta.",
+        },
         { status: 400 }
       );
     }
@@ -119,6 +144,19 @@ export async function POST(request: Request) {
 
     const provaBytes = Buffer.from(await provaPdf.arrayBuffer());
     const gabaritoBytes = Buffer.from(await gabaritoPdf.arrayBuffer());
+    const hashPdfProva = createHash("sha256").update(provaBytes).digest("hex");
+    const hashPdfGabarito = createHash("sha256")
+      .update(gabaritoBytes)
+      .digest("hex");
+    const proveniencia = {
+      fonte_tipo: fonteTipoRaw,
+      url_oficial_prova: urlOficialProva,
+      url_oficial_gabarito: urlOficialGabarito,
+      baixado_em: new Date().toISOString(),
+      hash_pdf_prova: hashPdfProva,
+      hash_pdf_gabarito: hashPdfGabarito,
+      descoberta_via: descobertaVia,
+    };
 
     const tituloProva = `${orgao}${cargo ? ` - ${cargo}` : ""} (${bancaRes.data.sigla} ${ano})`;
 
@@ -133,6 +171,38 @@ export async function POST(request: Request) {
       .maybeSingle();
 
     let prova = provaExistente;
+
+    if (prova) {
+      const hashDivergente =
+        (prova.hash_pdf_prova && prova.hash_pdf_prova !== hashPdfProva) ||
+        (prova.hash_pdf_gabarito &&
+          prova.hash_pdf_gabarito !== hashPdfGabarito);
+
+      if (hashDivergente) {
+        return NextResponse.json(
+          {
+            error:
+              "Os PDFs enviados divergem dos arquivos já registrados para esta prova. Confira o caderno oficial antes de importar outro lote.",
+          },
+          { status: 409 }
+        );
+      }
+
+      const { data: provaAtualizada, error: provenienciaErr } = await supabase
+        .from("provas")
+        .update(proveniencia)
+        .eq("id", prova.id)
+        .select("*")
+        .single();
+
+      if (provenienciaErr || !provaAtualizada) {
+        throw new Error(
+          `Erro ao registrar proveniência: ${provenienciaErr?.message}`
+        );
+      }
+
+      prova = provaAtualizada;
+    }
 
     if (!prova) {
       const timestamp = Date.now();
@@ -191,6 +261,7 @@ export async function POST(request: Request) {
           nivel,
           pdf_prova_path: provaStoragePath,
           pdf_gabarito_path: gabaritoStoragePath,
+          ...proveniencia,
           status_importacao: "processando",
         })
         .select("*")
@@ -243,6 +314,8 @@ export async function POST(request: Request) {
             titulo: ta.titulo || null,
             conteudo: ta.conteudo,
             fonte: ta.fonte || null,
+            status_direitos: "pendente",
+            tratamento: "pendente",
           })
           .select("id")
           .single();
@@ -378,7 +451,7 @@ export async function POST(request: Request) {
         .order("numero_na_prova", { ascending: true }),
       supabase
         .from("textos_apoio")
-        .select("id, titulo, conteudo, fonte")
+        .select("id, titulo, conteudo, fonte, status_direitos, fonte_url, tratamento")
         .eq("prova_id", prova.id),
     ]);
 

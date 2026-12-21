@@ -49,6 +49,10 @@ interface ProvaResumo {
   ano: number;
   status_importacao: string;
   total_questoes_extraidas: number;
+  fonte_tipo?: string | null;
+  url_oficial_prova?: string | null;
+  url_oficial_gabarito?: string | null;
+  descoberta_via?: string | null;
   bancas?: { sigla: string } | null;
 }
 
@@ -57,6 +61,9 @@ interface TextoApoioItem {
   titulo: string | null;
   conteudo: string;
   fonte: string | null;
+  status_direitos?: string;
+  fonte_url?: string | null;
+  tratamento?: string;
 }
 
 interface QuestaoStaging {
@@ -101,6 +108,12 @@ export default function AdminImportarPage() {
   const [questaoFim, setQuestaoFim] = useState("");
   const [provaPdf, setProvaPdf] = useState<File | null>(null);
   const [gabaritoPdf, setGabaritoPdf] = useState<File | null>(null);
+  const [fonteTipo, setFonteTipo] = useState<"oficial_banca" | "oficial_orgao">(
+    "oficial_banca"
+  );
+  const [urlOficialProva, setUrlOficialProva] = useState("");
+  const [urlOficialGabarito, setUrlOficialGabarito] = useState("");
+  const [descobertaVia, setDescobertaVia] = useState("");
 
   // Estados de execução
   const [carregandoTaxonomia, setCarregandoTaxonomia] = useState(true);
@@ -175,6 +188,12 @@ export default function AdminImportarPage() {
       setErro("Selecione a banca e informe o órgão do concurso.");
       return;
     }
+    if (!urlOficialProva.trim() || !urlOficialGabarito.trim()) {
+      setErro(
+        "Informe as URLs oficiais da prova e do gabarito. Use agregadores apenas para descoberta."
+      );
+      return;
+    }
 
     setImportando(true);
     try {
@@ -187,6 +206,10 @@ export default function AdminImportarPage() {
       fd.append("ano", ano.trim());
       fd.append("caderno", caderno.trim() || "Unico");
       fd.append("nivel", nivel);
+      fd.append("fonteTipo", fonteTipo);
+      fd.append("urlOficialProva", urlOficialProva.trim());
+      fd.append("urlOficialGabarito", urlOficialGabarito.trim());
+      if (descobertaVia.trim()) fd.append("descobertaVia", descobertaVia.trim());
       if (questaoInicio.trim()) fd.append("questaoInicio", questaoInicio.trim());
       if (questaoFim.trim()) fd.append("questaoFim", questaoFim.trim());
 
@@ -271,6 +294,40 @@ export default function AdminImportarPage() {
     }
   }
 
+  async function classificarTextoApoio(
+    texto: TextoApoioItem,
+    patch: Partial<TextoApoioItem>
+  ) {
+    const atualizado = { ...texto, ...patch };
+    setTextosApoio((prev) =>
+      prev.map((item) => (item.id === texto.id ? atualizado : item))
+    );
+    try {
+      const res = await fetch(`/api/admin/textos-apoio/${texto.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status_direitos: atualizado.status_direitos ?? "pendente",
+          tratamento: atualizado.tratamento ?? "pendente",
+          fonte: atualizado.fonte,
+          fonte_url: atualizado.fonte_url,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Erro ao classificar texto de apoio.");
+      }
+      setTextosApoio((prev) =>
+        prev.map((item) => (item.id === texto.id ? data.textoApoio : item))
+      );
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao classificar texto.");
+      setTextosApoio((prev) =>
+        prev.map((item) => (item.id === texto.id ? texto : item))
+      );
+    }
+  }
+
   async function handlePublicarProva() {
     if (!provaAtual) return;
     setPublicando(true);
@@ -285,7 +342,11 @@ export default function AdminImportarPage() {
         throw new Error(data.error || "Erro ao publicar prova.");
       }
       setAvisoSucesso(
-        `Prova publicada! ${data.publicadasCount} questão(ões) de texto agora estão ativas no portal.`
+        `Prova publicada! ${data.publicadasCount} questão(ões) de texto agora estão ativas no portal.${
+          data.retidasPorDireitos
+            ? ` ${data.retidasPorDireitos} ficaram retidas para classificação de direitos do texto de apoio.`
+            : ""
+        }`
       );
       await carregarProvaParaRevisao(provaAtual.id);
       await carregarTaxonomia();
@@ -569,6 +630,74 @@ export default function AdminImportarPage() {
                 onChange={(e) => setQuestaoFim(e.target.value)}
                 className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white px-3 text-sm font-medium text-slate-800 shadow-2xs outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
               />
+            </div>
+          </div>
+
+          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+            <div>
+              <p className="text-xs font-bold text-emerald-950">
+                Proveniência oficial obrigatória
+              </p>
+              <p className="mt-0.5 text-[11px] leading-relaxed text-emerald-900/80">
+                Baixe os PDFs do site da banca ou do órgão. Sites agregadores
+                podem ser usados para descobrir a prova, não como fonte dos
+                arquivos.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                  Fonte oficial
+                </label>
+                <CustomSelect
+                  value={fonteTipo}
+                  onChange={(v) =>
+                    setFonteTipo(v as "oficial_banca" | "oficial_orgao")
+                  }
+                  options={[
+                    { value: "oficial_banca", label: "Site oficial da banca" },
+                    { value: "oficial_orgao", label: "Site oficial do órgão" },
+                  ]}
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                  Descoberta via (opcional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex.: PCI Concursos"
+                  value={descobertaVia}
+                  onChange={(e) => setDescobertaVia(e.target.value)}
+                  className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-sm font-medium text-slate-800 shadow-2xs outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                  URL oficial da prova
+                </label>
+                <input
+                  type="url"
+                  required
+                  placeholder="https://..."
+                  value={urlOficialProva}
+                  onChange={(e) => setUrlOficialProva(e.target.value)}
+                  className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-sm font-medium text-slate-800 shadow-2xs outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                  URL oficial do gabarito
+                </label>
+                <input
+                  type="url"
+                  required
+                  placeholder="https://..."
+                  value={urlOficialGabarito}
+                  onChange={(e) => setUrlOficialGabarito(e.target.value)}
+                  className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-sm font-medium text-slate-800 shadow-2xs outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
+                />
+              </div>
             </div>
           </div>
 
@@ -896,6 +1025,44 @@ export default function AdminImportarPage() {
                               Fonte: {textoApoio.fonte}
                             </p>
                           )}
+                          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="text-[11px] font-bold text-slate-600">
+                              Direitos do texto
+                              <select
+                                value={textoApoio.status_direitos ?? "pendente"}
+                                onChange={(e) =>
+                                  classificarTextoApoio(textoApoio, {
+                                    status_direitos: e.target.value,
+                                  })
+                                }
+                                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700"
+                              >
+                                <option value="pendente">Pendente</option>
+                                <option value="oficial_banca">Texto da banca/órgão</option>
+                                <option value="dominio_publico">Domínio público</option>
+                                <option value="terceiro_autorizado">Terceiro autorizado</option>
+                                <option value="terceiro_revisar">Terceiro — revisar</option>
+                              </select>
+                            </label>
+                            <label className="text-[11px] font-bold text-slate-600">
+                              Tratamento
+                              <select
+                                value={textoApoio.tratamento ?? "pendente"}
+                                onChange={(e) =>
+                                  classificarTextoApoio(textoApoio, {
+                                    tratamento: e.target.value,
+                                  })
+                                }
+                                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700"
+                              >
+                                <option value="pendente">Pendente</option>
+                                <option value="integral">Integral</option>
+                                <option value="resumido">Resumido</option>
+                                <option value="substituido">Substituído</option>
+                                <option value="so_referencia">Só referência</option>
+                              </select>
+                            </label>
+                          </div>
                         </details>
                       )}
 
@@ -906,11 +1073,17 @@ export default function AdminImportarPage() {
                       {q.possui_imagem && q.status === "em_revisao" && (
                         <QuestaoMidiaUploader
                           questaoId={q.id}
-                          onSuccess={() => {
-                            atualizarQuestaoLocal(q.id, { status: "ativa" });
-                            setAvisoSucesso(
-                              `Imagem anexada e questão Q${q.numero_na_prova ?? ""} publicada!`
-                            );
+                          onSuccess={(_url, publicada) => {
+                            if (publicada) {
+                              atualizarQuestaoLocal(q.id, { status: "ativa" });
+                              setAvisoSucesso(
+                                `Imagem anexada e questão Q${q.numero_na_prova ?? ""} publicada!`
+                              );
+                            } else {
+                              setAvisoSucesso(
+                                `Imagem anexada à questão Q${q.numero_na_prova ?? ""}, mas ela ficou retida para classificação de direitos.`
+                              );
+                            }
                           }}
                           onError={(msg) => setErro(msg)}
                         />

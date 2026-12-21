@@ -137,7 +137,11 @@ export async function POST(request: Request) {
       possui_imagem: false,
       comentario_professor: q.comentario_professor,
       dificuldade: q.dificuldade,
-      status: "ativa" as const,
+      fundamento_normativo: q.fundamento_normativo,
+      gerado_por_modelo: modeloUtilizado,
+      // A questão é entregue ao usuário que gerou, mas só entra no banco
+      // público depois de revisão administrativa.
+      status: "em_revisao" as const,
       hash_enunciado: gerarHashEnunciado(q.enunciado),
     }));
 

@@ -8,6 +8,7 @@ export interface QuestaoIneditaGerada {
   gabarito: string;
   dificuldade: "facil" | "media" | "dificil";
   comentario_professor: string;
+  fundamento_normativo: string;
 }
 
 const MODELOS_ECONOMICOS = [
@@ -72,7 +73,9 @@ REGRAS OBRIGATÓRIAS:
 1. ${instrucaoEstilo}
 2. Não dependa de imagens, gráficos ou figuras. Tudo deve ser 100% compreensível em texto.
 3. Em "comentario_professor", inicie obrigatoriamente com "Certo. " / "Errado. " (se Cebraspe) ou "Gabarito: <LETRA>. " (se múltipla escolha) e explique em 2 a 3 frases diretas o fundamento técnico/legal da resposta.
-4. Varie o gabarito entre as questões para não repetir sempre a mesma letra.`;
+4. Varie o gabarito entre as questões para não repetir sempre a mesma letra.
+5. Em "fundamento_normativo", cite o dispositivo legal, súmula ou fonte oficial específica que sustenta o gabarito. Não invente artigo, inciso ou jurisprudência; se não houver fundamento verificável, reformule a questão para um tema com base clara.
+6. Antes de responder, confira se existe uma única resposta defensável e se o comentário concorda com o gabarito.`;
 
   let ultimoErro: unknown = null;
 
@@ -115,6 +118,7 @@ REGRAS OBRIGATÓRIAS:
                       enum: ["facil", "media", "dificil"],
                     },
                     comentario_professor: { type: Type.STRING },
+                    fundamento_normativo: { type: Type.STRING },
                   },
                   required: [
                     "numero",
@@ -124,6 +128,7 @@ REGRAS OBRIGATÓRIAS:
                     "gabarito",
                     "dificuldade",
                     "comentario_professor",
+                    "fundamento_normativo",
                   ],
                 },
               },

@@ -39,7 +39,10 @@ export default function TermosPage() {
             <>
               <p>
                 Os enunciados e gabaritos oficiais utilizados nos simulados provêm de
-                provas públicas já aplicadas em certames oficiais. Já os{" "}
+                provas já aplicadas e publicadas oficialmente pelas bancas ou órgãos
+                organizadores. Questões inéditas geradas com apoio de inteligência
+                artificial são identificadas como inéditas e não são apresentadas como
+                questões oficiais de nenhuma banca. Já os{" "}
                 <strong>comentários explicativos</strong>, organização de filtros, layout,
                 marca e código-fonte da plataforma constituem propriedade intelectual
                 exclusiva do Prova de Concurso.
@@ -48,6 +51,11 @@ export default function TermosPage() {
                 É proibida a cópia automatizada (scraping), redistribuição comercial ou
                 reprodução em massa dos comentários didáticos sem autorização prévia por
                 escrito.
+              </p>
+              <p>
+                Titulares de direitos que identifiquem conteúdo publicado sem a devida
+                autorização podem solicitar análise e remoção pelo canal de contato da
+                plataforma, indicando a URL do conteúdo e a comprovação da titularidade.
               </p>
             </>
           ),

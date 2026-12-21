@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { verificarAcessoAdmin } from "@/lib/admin-auth";
+import {
+  direitosPublicaveis,
+  isStatusDireitos,
+  isTratamentoMidia,
+  urlHttpsValida,
+} from "@/lib/direitos";
 
 export async function POST(
   request: Request,
@@ -18,7 +24,30 @@ export async function POST(
     const file = formData.get("file");
     const tipoRaw = String(formData.get("tipo") ?? "imagem");
     const legenda = String(formData.get("legenda") ?? "").trim() || null;
-    const aprovar = String(formData.get("aprovar") ?? "true") === "true";
+    const aprovarSolicitado = String(formData.get("aprovar") ?? "true") === "true";
+    const statusDireitosRaw = String(
+      formData.get("statusDireitos") ?? "pendente"
+    ).trim();
+    const tratamentoRaw = String(formData.get("tratamento") ?? "pendente").trim();
+    const fonte = String(formData.get("fonte") ?? "").trim() || null;
+    const fonteUrl = String(formData.get("fonteUrl") ?? "").trim() || null;
+
+    if (!isStatusDireitos(statusDireitosRaw) || !isTratamentoMidia(tratamentoRaw)) {
+      return NextResponse.json(
+        { error: "Classificação de direitos da mídia inválida." },
+        { status: 400 }
+      );
+    }
+
+    if (fonteUrl && !urlHttpsValida(fonteUrl)) {
+      return NextResponse.json(
+        { error: "A URL da fonte da mídia deve ser HTTPS válida." },
+        { status: 400 }
+      );
+    }
+
+    const aprovar =
+      aprovarSolicitado && direitosPublicaveis(statusDireitosRaw, tratamentoRaw);
 
     if (!(file instanceof File)) {
       return NextResponse.json(
@@ -59,6 +88,10 @@ export async function POST(
         tipo,
         storage_path: storagePath,
         legenda,
+        status_direitos: statusDireitosRaw,
+        fonte,
+        fonte_url: fonteUrl,
+        tratamento: tratamentoRaw,
       })
       .select("*")
       .single();

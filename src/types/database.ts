@@ -22,6 +22,25 @@ export type StatusImportacao =
   | "em_revisao"
   | "publicada"
   | "erro";
+export type FonteProva = "oficial_banca" | "oficial_orgao";
+export type StatusDireitos =
+  | "pendente"
+  | "oficial_banca"
+  | "dominio_publico"
+  | "terceiro_autorizado"
+  | "terceiro_revisar";
+export type TratamentoTextoApoio =
+  | "pendente"
+  | "integral"
+  | "resumido"
+  | "substituido"
+  | "so_referencia";
+export type TratamentoMidia =
+  | "pendente"
+  | "integral"
+  | "redesenhado"
+  | "substituido"
+  | "so_referencia";
 
 export interface AlternativaItem {
   letra: string;
@@ -113,6 +132,13 @@ export interface Database {
           nivel: "fundamental" | "medio" | "superior" | null;
           pdf_prova_path: string | null;
           pdf_gabarito_path: string | null;
+          fonte_tipo: FonteProva | null;
+          url_oficial_prova: string | null;
+          url_oficial_gabarito: string | null;
+          baixado_em: string | null;
+          hash_pdf_prova: string | null;
+          hash_pdf_gabarito: string | null;
+          descoberta_via: string | null;
           status_importacao: StatusImportacao;
           total_questoes_extraidas: number;
           observacoes_importacao: string | null;
@@ -129,6 +155,13 @@ export interface Database {
           nivel?: "fundamental" | "medio" | "superior" | null;
           pdf_prova_path?: string | null;
           pdf_gabarito_path?: string | null;
+          fonte_tipo?: FonteProva | null;
+          url_oficial_prova?: string | null;
+          url_oficial_gabarito?: string | null;
+          baixado_em?: string | null;
+          hash_pdf_prova?: string | null;
+          hash_pdf_gabarito?: string | null;
+          descoberta_via?: string | null;
           status_importacao?: StatusImportacao;
           total_questoes_extraidas?: number;
           observacoes_importacao?: string | null;
@@ -144,6 +177,13 @@ export interface Database {
           nivel?: "fundamental" | "medio" | "superior" | null;
           pdf_prova_path?: string | null;
           pdf_gabarito_path?: string | null;
+          fonte_tipo?: FonteProva | null;
+          url_oficial_prova?: string | null;
+          url_oficial_gabarito?: string | null;
+          baixado_em?: string | null;
+          hash_pdf_prova?: string | null;
+          hash_pdf_gabarito?: string | null;
+          descoberta_via?: string | null;
           status_importacao?: StatusImportacao;
           total_questoes_extraidas?: number;
           observacoes_importacao?: string | null;
@@ -214,6 +254,9 @@ export interface Database {
           titulo: string | null;
           conteudo: string;
           fonte: string | null;
+          status_direitos: StatusDireitos;
+          fonte_url: string | null;
+          tratamento: TratamentoTextoApoio;
           created_at: string;
         };
         Insert: {
@@ -222,6 +265,9 @@ export interface Database {
           titulo?: string | null;
           conteudo: string;
           fonte?: string | null;
+          status_direitos?: StatusDireitos;
+          fonte_url?: string | null;
+          tratamento?: TratamentoTextoApoio;
           created_at?: string;
         };
         Update: {
@@ -229,6 +275,9 @@ export interface Database {
           titulo?: string | null;
           conteudo?: string;
           fonte?: string | null;
+          status_direitos?: StatusDireitos;
+          fonte_url?: string | null;
+          tratamento?: TratamentoTextoApoio;
         };
         Relationships: [];
       };
@@ -252,6 +301,8 @@ export interface Database {
           comentario_professor: string | null;
           erros_alternativas: Record<string, string> | null;
           dificuldade: DificuldadeQuestao | null;
+          fundamento_normativo: string | null;
+          gerado_por_modelo: string | null;
           status: StatusQuestao;
           hash_enunciado: string;
           revisado_por: string | null;
@@ -278,6 +329,8 @@ export interface Database {
           comentario_professor?: string | null;
           erros_alternativas?: Record<string, string> | null;
           dificuldade?: DificuldadeQuestao | null;
+          fundamento_normativo?: string | null;
+          gerado_por_modelo?: string | null;
           status?: StatusQuestao;
           hash_enunciado: string;
           revisado_por?: string | null;
@@ -303,6 +356,8 @@ export interface Database {
           comentario_professor?: string | null;
           erros_alternativas?: Record<string, string> | null;
           dificuldade?: DificuldadeQuestao | null;
+          fundamento_normativo?: string | null;
+          gerado_por_modelo?: string | null;
           status?: StatusQuestao;
           hash_enunciado?: string;
           revisado_por?: string | null;
@@ -318,6 +373,10 @@ export interface Database {
           tipo: "imagem" | "tabela" | "grafico";
           storage_path: string;
           legenda: string | null;
+          status_direitos: StatusDireitos;
+          fonte: string | null;
+          fonte_url: string | null;
+          tratamento: TratamentoMidia;
           ordem: number;
           created_at: string;
         };
@@ -327,6 +386,10 @@ export interface Database {
           tipo: "imagem" | "tabela" | "grafico";
           storage_path: string;
           legenda?: string | null;
+          status_direitos?: StatusDireitos;
+          fonte?: string | null;
+          fonte_url?: string | null;
+          tratamento?: TratamentoMidia;
           ordem?: number;
           created_at?: string;
         };
@@ -334,6 +397,10 @@ export interface Database {
           tipo?: "imagem" | "tabela" | "grafico";
           storage_path?: string;
           legenda?: string | null;
+          status_direitos?: StatusDireitos;
+          fonte?: string | null;
+          fonte_url?: string | null;
+          tratamento?: TratamentoMidia;
           ordem?: number;
         };
         Relationships: [];

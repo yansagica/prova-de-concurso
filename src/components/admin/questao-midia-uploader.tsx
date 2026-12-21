@@ -5,7 +5,7 @@ import { ClipboardPaste, ImagePlus, Loader2 } from "lucide-react";
 
 interface QuestaoMidiaUploaderProps {
   questaoId: string;
-  onSuccess: (publicUrl: string) => void;
+  onSuccess: (publicUrl: string, publicada: boolean) => void;
   onError: (msg: string) => void;
 }
 
@@ -15,6 +15,9 @@ export function QuestaoMidiaUploader({
   onError,
 }: QuestaoMidiaUploaderProps) {
   const [enviando, setEnviando] = useState(false);
+  const [statusDireitos, setStatusDireitos] = useState("oficial_banca");
+  const [tratamento, setTratamento] = useState("integral");
+  const [fonte, setFonte] = useState("Prova oficial da banca");
   const inputRef = useRef<HTMLInputElement>(null);
 
   async function enviarArquivo(file: File) {
@@ -24,6 +27,9 @@ export function QuestaoMidiaUploader({
       fd.append("file", file);
       fd.append("tipo", "imagem");
       fd.append("aprovar", "true");
+      fd.append("statusDireitos", statusDireitos);
+      fd.append("tratamento", tratamento);
+      fd.append("fonte", fonte);
 
       const res = await fetch(`/api/admin/questoes/${questaoId}/midia`, {
         method: "POST",
@@ -33,7 +39,7 @@ export function QuestaoMidiaUploader({
       if (!res.ok) {
         throw new Error(data.error || "Erro ao enviar imagem.");
       }
-      onSuccess(data.midia.publicUrl);
+      onSuccess(data.midia.publicUrl, Boolean(data.publicada));
     } catch (err) {
       onError(err instanceof Error ? err.message : "Erro ao enviar imagem.");
     } finally {
@@ -70,7 +76,38 @@ export function QuestaoMidiaUploader({
         </span>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <select
+          aria-label="Classificação de direitos da imagem"
+          value={statusDireitos}
+          onChange={(e) => setStatusDireitos(e.target.value)}
+          className="rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-amber-950"
+        >
+          <option value="oficial_banca">Imagem da prova oficial</option>
+          <option value="dominio_publico">Domínio público</option>
+          <option value="terceiro_autorizado">Terceiro autorizado</option>
+          <option value="terceiro_revisar">Terceiro — revisar</option>
+          <option value="pendente">Pendente</option>
+        </select>
+        <select
+          aria-label="Tratamento da imagem"
+          value={tratamento}
+          onChange={(e) => setTratamento(e.target.value)}
+          className="rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-amber-950"
+        >
+          <option value="integral">Integral</option>
+          <option value="redesenhado">Redesenhado</option>
+          <option value="substituido">Substituído</option>
+          <option value="so_referencia">Só referência</option>
+          <option value="pendente">Pendente</option>
+        </select>
+        <input
+          aria-label="Fonte da imagem"
+          value={fonte}
+          onChange={(e) => setFonte(e.target.value)}
+          placeholder="Fonte da imagem"
+          className="w-40 rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-amber-950"
+        />
         <input
           ref={inputRef}
           type="file"
@@ -96,7 +133,7 @@ export function QuestaoMidiaUploader({
           ) : (
             <>
               <ImagePlus className="h-3.5 w-3.5" />
-              Anexar Imagem e Publicar
+              Anexar imagem
             </>
           )}
         </button>
