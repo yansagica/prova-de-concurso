@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     // Modo de demonstração quando MERCADO_PAGO_ACCESS_TOKEN ainda não estiver configurado
     if (!mpToken) {
       const fakeId = `pix_demo_${Date.now()}`;
-      const fakeQrCode = `00020126580014BR.GOV.BCB.PIX0136questaoprova-demo-${plano.id}5204000053039865405${plano.precoNumero.toFixed(2)}5802BR5913QUESTAOPROVA6009SAO PAULO62070503***6304DEMO`;
+      const fakeQrCode = `00020126580014BR.GOV.BCB.PIX0136questaoconcurso-demo-${plano.id}5204000053039865405${plano.precoNumero.toFixed(2)}5802BR5916QUESTAO CONCURSO6009SAO PAULO62070503***6304DEMO`;
       return NextResponse.json({
         paymentId: fakeId,
         status: "pending",
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
 
     const nomePartes = (body.nome?.trim() || user.email?.split("@")[0] || "Aluno").split(" ");
     const firstName = nomePartes[0];
-    const lastName = nomePartes.slice(1).join(" ") || "QuestãoProva";
+    const lastName = nomePartes.slice(1).join(" ") || "Questão Concurso";
 
     const mpResponse = await fetch("https://api.mercadopago.com/v1/payments", {
       method: "POST",
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         transaction_amount: plano.precoNumero,
-        description: `${plano.nome} — QuestãoProva`,
+        description: `${plano.nome} — Questão Concurso`,
         payment_method_id: "pix",
         external_reference: JSON.stringify({
           user_id: user.id,

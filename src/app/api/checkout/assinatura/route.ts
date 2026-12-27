@@ -68,7 +68,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        reason: `${plano.nome} — QuestãoProva`,
+        reason: `${plano.nome} — Questão Concurso`,
         payer_email: body.email || user.email,
         card_token_id: body.cardTokenId,
         external_reference: JSON.stringify({

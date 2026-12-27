@@ -18,8 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "QuestãoProva — Questões de concurso com gabarito comentado",
-    template: "%s | QuestãoProva",
+    default: "Questão Concurso — Questões de concurso com gabarito comentado",
+    template: "%s | Questão Concurso",
   },
   description:
     "Resolva questões reais de concurso no cronômetro, entenda cada alternativa com gabarito comentado e revise seus erros. Comece grátis.",

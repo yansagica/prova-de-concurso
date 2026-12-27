@@ -109,7 +109,7 @@ export function LandingHome() {
             <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border-4 border-white shadow-[0_32px_80px_rgba(11,45,99,0.22)]">
               <Image
                 src="/images/home-hero.jpg"
-                alt="Estudante resolvendo simulado no QuestãoProva"
+                alt="Estudante resolvendo simulado no Questão Concurso"
                 fill
                 priority
                 quality={92}
@@ -159,7 +159,7 @@ export function LandingHome() {
           <div className="relative min-h-[240px] lg:min-h-[300px] overflow-hidden rounded-[28px] border border-slate-200 bg-blue-50 shadow-sm">
             <Image
               src="/images/home-diferenciais.jpg"
-              alt="Painel de desempenho e revisão de erros do QuestãoProva"
+              alt="Painel de desempenho e revisão de erros do Questão Concurso"
               fill
               quality={92}
               sizes="(max-width: 1024px) 100vw, 52vw"
@@ -218,7 +218,7 @@ export function LandingHome() {
             <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_24px_60px_rgba(11,45,99,0.14)]">
               <Image
                 src="/images/home-steps.jpg"
-                alt="Ambiente de simulado cronometrado no QuestãoProva"
+                alt="Ambiente de simulado cronometrado no Questão Concurso"
                 fill
                 quality={92}
                 sizes="(max-width: 1024px) 100vw, 58vw"

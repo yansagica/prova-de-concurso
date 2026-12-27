@@ -78,7 +78,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* Logo */}
-        <Link href="/" aria-label="QuestãoProva — página inicial" className="shrink-0">
+        <Link href="/" aria-label="Questão Concurso — página inicial" className="shrink-0">
           <BrandLogo />
         </Link>
 

@@ -28,7 +28,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_.7fr_.7fr]">
           <div>
-            <Link href="/" aria-label="QuestãoProva — página inicial">
+            <Link href="/" aria-label="Questão Concurso — página inicial">
               <BrandLogo />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-6 text-slate-600">
@@ -58,7 +58,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 QuestãoProva. Todos os direitos reservados.</span>
+          <span>© 2026 Questão Concurso. Todos os direitos reservados.</span>
           <span>Questões inéditas são identificadas separadamente das oficiais.</span>
         </div>
       </div>

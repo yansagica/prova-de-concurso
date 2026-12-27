@@ -7,9 +7,9 @@ import { resolverPlanoCheckout } from "@/lib/checkout/planos-config";
 import { CheckoutView } from "@/components/checkout/checkout-view";
 
 export const metadata: Metadata = {
-  title: "Checkout Seguro | QuestãoProva",
+  title: "Checkout Seguro | Questão Concurso",
   description:
-    "Finalize sua assinatura QuestãoProva PRO ou Passe Reta Final com Pix ou cartão via Mercado Pago.",
+    "Finalize sua assinatura Questão Concurso PRO ou Passe Reta Final com Pix ou cartão via Mercado Pago.",
 };
 
 interface CheckoutPageProps {

@@ -26,7 +26,7 @@ export interface PlanoCheckoutConfig {
 export const PLANOS_CHECKOUT: Record<PlanoCheckoutId, PlanoCheckoutConfig> = {
   "pro-mensal": {
     id: "pro-mensal",
-    nome: "QuestãoProva PRO Mensal",
+    nome: "Questão Concurso PRO Mensal",
     subtitulo: "Assinatura mensal recorrente no cartão de crédito.",
     precoNumero: 19.9,
     precoFormatado: "R$ 19,90",
@@ -45,7 +45,7 @@ export const PLANOS_CHECKOUT: Record<PlanoCheckoutId, PlanoCheckoutConfig> = {
   },
   "pro-semestral": {
     id: "pro-semestral",
-    nome: "QuestãoProva PRO Semestral",
+    nome: "Questão Concurso PRO Semestral",
     subtitulo: "6 meses de acesso PRO completo em pagamento único no Pix.",
     badge: "Economize 17%",
     precoNumero: 99,
@@ -67,7 +67,7 @@ export const PLANOS_CHECKOUT: Record<PlanoCheckoutId, PlanoCheckoutConfig> = {
   },
   "pro-anual": {
     id: "pro-anual",
-    nome: "QuestãoProva PRO Anual",
+    nome: "Questão Concurso PRO Anual",
     subtitulo: "12 meses de acesso PRO completo com o menor custo mensal.",
     badge: "Mais vantajoso · -25%",
     precoNumero: 179,
